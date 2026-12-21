@@ -176,11 +176,17 @@
                     {
                       "tabId": "tab-1797728903013-5hcs0t5",
                       "conversationId": "conv-1797728963044-0nblps6np"
+                    },
+                    {
+                      "tabId": "tab-1797861639156-dwiji06",
+                      "conversationId": "conv-1797728963044-0nblps6np",
+                      "preview": true
                     }
                   ],
-                  "activeTabId": "tab-1797728903013-5hcs0t5",
+                  "activeTabId": "tab-1797861639156-dwiji06",
                   "expandedTitleTabIds": [
-                    "tab-1797728903013-5hcs0t5"
+                    "tab-1797728903013-5hcs0t5",
+                    "tab-1797861639156-dwiji06"
                   ]
                 }
               },
@@ -194,7 +200,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 553.5
+    "width": 815.0999755859375
   },
   "left-ribbon": {
     "hiddenItems": {
