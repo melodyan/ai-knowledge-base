@@ -6,6 +6,10 @@ description: >
   按平台官方红线 + profile.redlines 逐条扫,给红/黄/绿清单+改法。
 ---
 
+> 原仓库路径说明：本文为 GitHub `weid00360-bot/northstar-studio` 的「预审」skill 原文备份，文中 `共享机制/红线库/…`、`共享机制/人味儿写作.md`、`profiles/{id}/profile.json` 均为**原仓库路径**，本库不存在；本库对应位置见 `README.md`（红线库 4 份在本目录，本号档案在用户级 Skill `文案预审` 的 `profile.json`）。
+
+---
+
 # 发布前预审（通用）
 
 > 对照迪迪版:那版红线写死"变美标签""割韭菜",平台写死抖音。

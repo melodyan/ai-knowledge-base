@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "320d23c15e7b8ce9",
+        "id": "4e31c9a3cce5ac6a",
         "type": "tabs",
         "children": [
           {
-            "id": "b8d2cd7fa498d981",
+            "id": "9752ea79945e3363",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "00-目录说明.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "00-目录说明"
             }
           }
         ]
@@ -79,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 586.2999877929688
+    "width": 342.3000183105469
   },
   "right": {
     "id": "8e48613419ab172d",
@@ -95,6 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "00-目录说明.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -113,6 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "00-目录说明.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -155,6 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "00-目录说明.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -176,17 +183,11 @@
                     {
                       "tabId": "tab-1797728903013-5hcs0t5",
                       "conversationId": "conv-1797728963044-0nblps6np"
-                    },
-                    {
-                      "tabId": "tab-1797861639156-dwiji06",
-                      "conversationId": "conv-1797728963044-0nblps6np",
-                      "preview": true
                     }
                   ],
-                  "activeTabId": "tab-1797861639156-dwiji06",
+                  "activeTabId": "tab-1797728903013-5hcs0t5",
                   "expandedTitleTabIds": [
-                    "tab-1797728903013-5hcs0t5",
-                    "tab-1797861639156-dwiji06"
+                    "tab-1797728903013-5hcs0t5"
                   ]
                 }
               },
@@ -200,7 +201,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 815.0999755859375
+    "width": 488.699951171875
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -214,8 +215,19 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "6afcf271dfe182a9",
+  "active": "49349487e46b8fe3",
   "lastOpenFiles": [
+    "07-ai日报/Park原始输出/_说明.md",
+    "05-归档/自动提交日报/_说明.md",
+    "03-外部资源/_索引.md",
+    "03-外部资源/文档/抖音-社区自律公约与AI内容规范-202612.md",
+    "03-外部资源/对标内容",
+    "03-外部资源/工具",
+    "03-外部资源/数据",
+    "03-外部资源/文档",
+    "03-外部资源/音频",
+    "03-外部资源/视频",
+    "03-外部资源/图片",
     "05-归档/[归档 2026-12-13] 原因=本人要求撤销退回灵感库 → 20261210-数字人替身.md",
     "00-目录说明.md",
     "04-资产/流程-Park Studio工作台安装与配置-v1.md",
@@ -229,28 +241,17 @@
     "06-ai日报/_模板.md",
     "06-skill",
     "07-ai日报/搞钱机会卡/图",
-    "07-ai日报/搞钱机会卡",
-    "07-ai日报/剪藏",
-    "07-ai日报/个人收藏",
     "07-ai日报/_模板.md",
-    "07-ai日报/Park原始输出",
-    "07-ai日报/K线日报",
-    "07-ai日报",
     "04-资产/结论-抖音首条视频误判违规与申诉解封复盘-v1.md",
     "05-归档/[归档 2026-12-21] 原因=已过时_有新工具代替 → 20261215-自动剪辑Skill.md",
     "05-归档/[归档 2026-12-21] 原因=已过时_有新工具代替 → 20261215-封面制作Skill.md",
     "05-归档/[归档 2026-12-21] 原因=已过时_有新工具代替 → 20261215-短视频生产流水线.md",
-    "05-归档/自动提交日报/_说明.md",
     "02-项目/20261215-自动剪辑Skill.md",
     "02-项目/20261215-封面制作Skill.md",
     "02-项目/20261215-短视频生产流水线.md",
     "04-资产/流程-ParkStudio工作台本机安装-v1.md",
-    "06-ai日报/Park原始输出",
     "04-资产/结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1.md",
     "04-资产/文案预审红线库/README.md",
-    "04-资产/文案预审红线库/预审流程-SKILL原版.md",
-    "04-资产/文案预审红线库/小红书.md",
-    "04-资产/文案预审红线库/抖音.md",
-    "04-资产/文案预审红线库/违禁词库与白名单.md"
+    "04-资产/文案预审红线库/预审流程-SKILL原版.md"
   ]
 }

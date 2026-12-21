@@ -9,7 +9,7 @@
 - 使用方法（3 步）：
   1. 装：按「二、安装步骤」跑完，`doctor` 应全绿（只剩 macOS 专属项）；
   2. 开：双击 `E:\工作台\start-park-studio.bat`（或等登录 Windows 自动拉起），打开 <http://127.0.0.1:8792/>；
-  3. 升级：不用管——每周一 09:00 定时任务自动 `git pull --rebase --autostash`、有更新就重启服务并发飞书；手动升级见「九、运维速查」。
+  3. 升级：不用管——每周一 09:00 定时任务自动 `git pull --rebase --autostash`、有更新就重启服务并发飞书；手动升级见「八、运维速查」。
 
 ---
 
@@ -97,7 +97,7 @@ D:\yt-dlp
 | `transcribeEngine` | `faster-whisper` | 默认 `mlx-whisper` 仅 Apple Silicon |
 | `projectRoot` | `E:/工作台/projects` | 默认 `~/Movies/ParkStudio` 是 macOS 习惯 |
 | `watchDir` | `E:/工作台/projects/Inbox` | 原片监听目录 |
-| `obsidianPath` | `E:/知识库/ai-knowledge-base` | 挂载本知识库（其余 `obsidianFolders` 见「七」） |
+| `obsidianPath` | `E:/知识库/ai-knowledge-base` | 挂载本知识库（其余 `obsidianFolders` 见「六」） |
 
 改完刷新页面即生效（配置按请求热加载）；改 `aiBackend` 这类启动参数时重启服务更稳。
 
@@ -175,7 +175,7 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 
 ## 六、与本知识库的联动
 
-工作台只读扫描本库（`obsidianPath = E:/知识库/ai-knowledge-base`），扫描哪些子目录由 `config.yaml` 的 `obsidianFolders` 决定；2026-12-21 已全部指向 `07-ai日报` 系子目录：
+工作台只读扫描本库（`obsidianPath = E:/知识库/ai-knowledge-base`），扫描哪些子目录由 `config.yaml` 的 `obsidianFolders` 决定；2026-12-21 已把 6 项指向 `07-ai日报` 系子目录，`benchmarks` 指向 `03-外部资源/对标内容`（原 `002_对标内容` 在本库不存在，已新建该目录并改配置）：
 
 | 功能 | 配置键 | 目录 |
 |---|---|---|
@@ -183,7 +183,8 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 | 个人收藏 / 剪藏 | `saved` / `clippings` | `07-ai日报/个人收藏`、`07-ai日报/剪藏` |
 | 搞钱机会卡 | `pete` | `07-ai日报/搞钱机会卡`（配图放其下 `图/`） |
 | K 线日报 | `kline` | `07-ai日报/K线日报`（模块开关 `modules.kline` 仍为 false） |
-| 原始输出 | `writing` | `07-ai日报/Park原始输出` |
+| 原始输出 | `writing` | `07-ai日报/Park原始输出`（已放 `_说明.md`，防目录为空时回退扫全库） |
+| 对标内容 | `benchmarks` | `03-外部资源/对标内容`（2026-12-21 新建） |
 
 各目录文件规则见 `00-目录说明.md` 的「`07-ai日报` 与 Park Studio 的对应」一节。
 
