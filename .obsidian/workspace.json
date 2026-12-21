@@ -95,7 +95,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "05-归档/[归档 2026-12-13] 原因=本人要求撤销退回灵感库 → 20261210-数字人替身.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,7 +113,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "05-归档/[归档 2026-12-13] 原因=本人要求撤销退回灵感库 → 20261210-数字人替身.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -157,7 +155,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "05-归档/[归档 2026-12-13] 原因=本人要求撤销退回灵感库 → 20261210-数字人替身.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -211,8 +208,9 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "49349487e46b8fe3",
+  "active": "6afcf271dfe182a9",
   "lastOpenFiles": [
+    "05-归档/[归档 2026-12-13] 原因=本人要求撤销退回灵感库 → 20261210-数字人替身.md",
     "00-目录说明.md",
     "04-资产/流程-Park Studio工作台安装与配置-v1.md",
     "04-资产/流程-Claudian接入本地CLI并启用模型-v1.md",
@@ -247,7 +245,6 @@
     "04-资产/文案预审红线库/预审流程-SKILL原版.md",
     "04-资产/文案预审红线库/小红书.md",
     "04-资产/文案预审红线库/抖音.md",
-    "04-资产/文案预审红线库/违禁词库与白名单.md",
-    "04-资产/文案预审红线库/通用限流诱因.md"
+    "04-资产/文案预审红线库/违禁词库与白名单.md"
   ]
 }
