@@ -181,3 +181,27 @@ Python 启动时会读取 `.pth` 的路径加入 `sys.path`，于是：
 | 写 GBK bat 时反斜杠被 shell 转义 | heredoc 里 `\\` 经 shell/JSON 层变成 `/` 或转义异常 → 用 `chr(92)` 拼反斜杠 |
 | `schtasks.exe` 被沙箱拦截 | 不用计划任务，走 Startup 文件夹方案 |
 | 冷启动后 `cmd` 里重启的服务是独立进程 | 已确认在命令结束后仍存活（netstat 8792 PID 25040）；之前 run_in_background 的服务在会话内被回收属测试环境现象 |
+
+## 八、第四轮（21:30–22:37）：知识库联动、引擎切换、平台登录与文档归档
+
+| # | 事项 | 做法与结果 |
+|---|---|---|
+| 1 | 查清 AI 日报机制 | 只读扫描 `obsidianFolders.newsletter` 第一层带日期 md（`2026-12-21.md`，正则解析）；不生成、不联网；没有符合文件时 `newsletterIssue: null` |
+| 2 | 查清「仿照之前语气」 | 写稿/审稿提示词只注入 `positioningFile` 定位 JSON + `studio.db` 的 `said` 原话库（未静音最新 12 条）；知识库文件夹 / `kbEnabledFolders` 不进写稿提示词 |
+| 3 | 日报目录与配置联动 | 知识库 `06-ai日报` 改名 `07-ai日报`；`obsidianPath` 不变；`obsidianFolders` 改为：`newsletter: 07-ai日报`、`saved: 07-ai日报/个人收藏`、`clippings: 07-ai日报/剪藏`、`pete: 07-ai日报/搞钱机会卡`、`kline: 07-ai日报/K线日报`、`writing: 07-ai日报/Park原始输出`、`benchmarks: 03-外部资源/对标内容`；`modules.kline` 仍为 `false` |
+| 4 | 目录规则文档更新 | `07-ai日报/_模板.md` 命名说明改为 `2026-12-21.md`；`Park原始输出/_说明.md` 防空目录回退扫全库；`00-目录说明.md` 升 v1.8/v1.9 并加「07-ai日报 与 Park Studio 的对应」表；新增 `06-skill` |
+| 5 | AI 引擎再切换 | `aiBackend: codex` → `agy`（`aiModel: neon`，Antigravity）；`cutAgentBackend` 保持 `codex`；health 确认 `active_ai: {backend: agy, model: neon}` |
+| 6 | 首次引导 | `onboardingDone` 已在界面完成并变为 `true`（`needsOnboarding: false`） |
+| 7 | 平台登录实测 | 专用 Chrome（`~/.park-studio/chrome-profile`，CDP :9333）已拉起并登录：18:09–18:17 体检通过 4 个——抖音（麦同学 · 69 粉 · 8 作品）、小红书（0 粉，作品未解析到）、视频号（小严中午不发财 · 5 粉 · 10 作品）、微信公众号（后台正常 · 1 粉）；其余 8 个平台未检查/未启用 |
+| 8 | 服务掉线事件 | 22:27 前后发现 8792 无监听（会话内后台任务被回收）；页面只显示「0 篇」不报错；用 `start-park-studio-server.bat` 重启恢复，health 200（PID 42932） |
+| 9 | 文档归档与迁移 | 搭建记录 + 项目进度从 `E:\工作台` 移入 `04-资产`（按 v1.9 命名）；安装/配置/踩坑写成 `04-资产/流程-Park Studio工作台安装与配置-v1.md`；项目进度再迁至 `02-项目/20261221-Park Studio工作台搭建.md` |
+
+### 踩坑补充（第四轮）
+
+| 问题 | 原因 / 解决 |
+|---|---|
+| 知识库页显示「该目录下暂无匹配笔记」但文件都在 | 后端服务未运行（8792 无监听），前端请求失败后静默显示 0 篇；修复：确认 `/api/health` 与端口，重新拉起服务 |
+| `run_in_background` 起的服务过一会没了 | 是会话级后台任务，随会话结束被回收；长期运行要用 Startup 文件夹 bat / 手动双击启动脚本 |
+| 会话内同时有多个 python 进程 | 旧任务 + 新拉起并存 → 只保留监听 8792 的那个 |
+| 文档被知识库 watcher 自动提交打断在多文件中间态 | 批量改前 `touch C:/Users/Administrator/.workbuddy/git-autocommit/pause.lock`，改完删除锁等待一次提交 |
+

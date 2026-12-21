@@ -91,13 +91,15 @@ D:\yt-dlp
 
 | 配置键 | 改成 | 原因 |
 |---|---|---|
-| `aiBackend` | `codex`（或 `agy`） | 默认 `gemini` 本机没装；本机已登录 Codex CLI / Antigravity CLI，二选一 |
+| `aiBackend` / `aiModel` | 当前 `agy` / `neon`；备选 `codex` | 默认 `gemini` 本机没装；Antigravity（`agy` 1.5.31）与 Codex CLI 0.177.4 均已登录。`cutAgentBackend: codex` 负责剪辑/写稿 Agent |
 | `transcribeEngine` | `faster-whisper` | 默认 `mlx-whisper` 仅 Apple Silicon |
 | `projectRoot` | `E:/工作台/projects` | 默认 `~/Movies/ParkStudio` 是 macOS 习惯 |
 | `watchDir` | `E:/工作台/projects/Inbox` | 原片监听目录 |
 | `obsidianPath` | `E:/知识库/ai-knowledge-base` | 挂载本知识库（其余 `obsidianFolders` 见「六」） |
 
 改完刷新页面即生效（配置按请求热加载）；改 `aiBackend` 这类启动参数时重启服务更稳。
+
+> 2026-12-21 22:35 实际生效配置：`aiBackend: agy`、`aiModel: neon`、`cutAgentBackend: codex`、`onboardingDone: true`、`modules.kline: false`。
 
 ### 2.5 启动与验证
 
@@ -219,19 +221,20 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 | 切换 AI 引擎 | `aiBackend: codex` ↔ `agy`，重启服务 |
 | 数据备份 | 备份 `C:\Users\Administrator\.park-studio\`（config.yaml + studio.db） |
 
-## 九、剩余待办（截至 2026-12-21）
+## 九、剩余待办（截至 2026-12-21 22:37）
 
-- [ ] 页面逐页验证（选题 / 剪辑 / 发布 / 运营 / 复盘 / 系统）
-- [ ] 首次引导（`onboardingDone` 当时为 false，后在界面操作中变为 true；各页功能仍待实际点一遍）
-- [ ] 专用 Chrome CDP `:9333` 在 Windows 上实际拉起一次并扫码登录平台
-- [ ] faster-whisper 实际转写一条（首次会下 `small` 模型约 460 MB；缓存里已有 small / large-v3-turbo）
-- [ ] yt-dlp 实际解析一条真实链接；codex 实际生成一次
-- [ ] 12 平台登录态（当前全为「尚未体检」；海外平台默认未启用）
-- [ ] （可选）`modules.kline` 开关、模型缓存挪 D 盘、`D:\yt-dlp\bin` 放进 PATH
+- [x] 首次引导（`onboardingDone: true`、`needsOnboarding: false`）
+- [x] 专用 Chrome CDP `:9333` 实测拉起并登录（18:09–18:17 体检通过）：抖音（麦同学 · 69 粉 · 8 作品）、小红书（0 粉，作品未解析到）、视频号（小严中午不发财 · 5 粉 · 10 作品）、微信公众号（后台正常 · 1 粉）
+- [ ] 页面逐页验证（选题 / 剪辑 / 发布 / 运营 / 复盘 / 系统；只验过 health、首页、知识库接口）
+- [ ] faster-whisper 实际转写一条（模块可导入，缓存里已有 small / large-v3-turbo，未实跑）
+- [ ] yt-dlp 实际解析一条真实链接；`agy` / `codex` 实际生成一次
+- [ ] 写入首篇 AI 日报 `07-ai日报/2026-12-21.md` 验证日报页（当前 `newsletterIssue: null`）
+- [ ] 其余 8 个平台体检/登录（bilibili、youtube、x、tiktok、instagram、threads、linkedin、meta；海外平台默认未启用）
+- [ ] （可选）服务离线页面提示 + 运行日志落盘（`E:\工作台\logs\server.log`）、`modules.kline` 开关、模型缓存挪 D 盘、`D:\yt-dlp\bin` 放进 PATH
 
 ## 十、相关资料位置
 
-- 项目档案：`E:\工作台\README.md`；搭建记录与项目进度已移入知识库：`04-资产/20261221-流程-Park Studio工作台搭建记录-v1.md`、`04-资产/20261221-数据-Park Studio工作台项目进度-v1.md`
+- 项目档案：`E:\工作台\README.md`；项目进度：`02-项目/20261221-Park Studio工作台搭建.md`；搭建记录：`04-资产/20261221-流程-Park Studio工作台搭建记录-v1.md`
 - 源码：`E:\工作台\park-studio`（上游 <https://github.com/zinan92/park-studio>）
 - 配置与数据：`C:\Users\Administrator\.park-studio\config.yaml`、`studio.db`
 - 知识库目录对应：`00-目录说明.md` →「`07-ai日报` 与 Park Studio 的对应」
