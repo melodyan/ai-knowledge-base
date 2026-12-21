@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02-项目/20261221-Park Studio工作台搭建.md",
+                "file": "04-资产/流程-Park Studio工作台安装与配置-v1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "20261221-Park Studio工作台搭建"
+              "title": "流程-Park Studio工作台安装与配置-v1"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "02-项目/20261221-Park Studio工作台搭建.md",
+                "file": "04-资产/流程-Park Studio工作台安装与配置-v1.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "02-项目/20261221-Park Studio工作台搭建.md",
+                "file": "04-资产/流程-Park Studio工作台安装与配置-v1.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "02-项目/20261221-Park Studio工作台搭建.md",
+                "file": "04-资产/流程-Park Studio工作台安装与配置-v1.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -217,8 +217,8 @@
   },
   "active": "8377af2a0bc4b91f",
   "lastOpenFiles": [
-    "02-项目/20261221-定稿后合规性审查.md",
     "02-项目/20261221-Park Studio工作台搭建.md",
+    "02-项目/20261221-定稿后合规性审查.md",
     "04-资产/文案预审红线库/抖音.md",
     "04-资产/20261221-数据-Park Studio工作台项目进度-v1.md",
     "04-资产/20261221-流程-Park Studio工作台搭建记录-v1.md",
