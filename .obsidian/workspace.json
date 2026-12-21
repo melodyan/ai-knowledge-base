@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "04-资产/流程-Claudian接入本地CLI并启用模型-v1.md",
+                "file": "04-资产/流程-Park Studio工作台安装与配置-v1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "流程-Claudian接入本地CLI并启用模型-v1"
+              "title": "流程-Park Studio工作台安装与配置-v1"
             }
           }
         ]
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 431.8999938964844
+    "width": 586.2999877929688
   },
   "right": {
     "id": "8e48613419ab172d",
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "04-资产/流程-Claudian接入本地CLI并启用模型-v1.md",
+                "file": "04-资产/流程-Park Studio工作台安装与配置-v1.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "04-资产/流程-Claudian接入本地CLI并启用模型-v1.md",
+                "file": "04-资产/流程-Park Studio工作台安装与配置-v1.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "04-资产/流程-Claudian接入本地CLI并启用模型-v1.md",
+                "file": "04-资产/流程-Park Studio工作台安装与配置-v1.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -217,6 +217,7 @@
   },
   "active": "8551e6bde1933397",
   "lastOpenFiles": [
+    "04-资产/流程-Claudian接入本地CLI并启用模型-v1.md",
     "05-归档/[归档 2026-12-21] 原因=已过时_有新工具代替 → 自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_通俗版设计方案.md",
     "05-归档/[归档 2026-12-21] 原因=已过时_有新工具代替 → 自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_详细设计文档.md",
     "05-归档/[归档 2026-12-21] 原因=已过时_有新工具代替 → 自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_材料.md",
@@ -251,7 +252,6 @@
     "04-资产/文案预审红线库/小红书.md",
     "04-资产/文案预审红线库/抖音.md",
     "04-资产/文案预审红线库/违禁词库与白名单.md",
-    "04-资产/文案预审红线库/通用限流诱因.md",
-    "04-资产/方案/自媒体口播自动化生产流水线/20261220-脚本-自媒体口播自动化生产流水线-v1.md"
+    "04-资产/文案预审红线库/通用限流诱因.md"
   ]
 }
