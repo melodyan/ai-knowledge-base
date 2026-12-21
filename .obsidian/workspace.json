@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02-项目/20261215-封面制作Skill.md",
+                "file": "02-项目/20261215-自动剪辑Skill.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "20261215-封面制作Skill"
+              "title": "20261215-自动剪辑Skill"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "02-项目/20261215-封面制作Skill.md",
+                "file": "02-项目/20261215-自动剪辑Skill.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "02-项目/20261215-封面制作Skill.md",
+                "file": "02-项目/20261215-自动剪辑Skill.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "02-项目/20261215-封面制作Skill.md",
+                "file": "02-项目/20261215-自动剪辑Skill.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -215,11 +215,12 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "61157a2901229a94",
+  "active": "49349487e46b8fe3",
   "lastOpenFiles": [
+    "02-项目/20261215-封面制作Skill.md",
     "02-项目/20261215-自动剪辑Skill.md",
-    "02-项目/20261221-定稿后合规性审查.md",
     "02-项目/20261215-短视频生产流水线.md",
+    "02-项目/20261221-定稿后合规性审查.md",
     "00-目录说明.md",
     "04-资产/流程-ParkStudio工作台本机安装-v1.md",
     "04-资产/流程-Park Studio工作台安装与配置-v1.md",
@@ -231,7 +232,6 @@
     "06-ai日报/个人收藏",
     "05-归档/自动提交日报/_说明.md",
     "04-资产/结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1.md",
-    "02-项目/20261215-封面制作Skill.md",
     "06-ai日报/_模板.md",
     "06-ai日报",
     "05-归档/自动提交日报",
