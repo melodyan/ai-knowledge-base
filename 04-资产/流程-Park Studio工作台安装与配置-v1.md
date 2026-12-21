@@ -17,9 +17,7 @@
 
 ```text
 E:\工作台\
-├── README.md                    # 项目总览
-├── 项目进度.md                   # 进度 / 体检快照 / 待办
-├── 搭建记录.md                   # 时间线 + 命令 + 踩坑
+├── README.md                    # 项目总览（文档索引指向知识库 04-资产）
 ├── start-park-studio.bat        # 一键启动（已运行则直接开浏览器）
 ├── start-park-studio-server.bat # 后台最小化启动、不开浏览器（开机自启用）
 └── park-studio\                 # 源码（git 仓库，origin=上游，main 上有 1 个本地修复提交）
@@ -233,7 +231,7 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 
 ## 十、相关资料位置
 
-- 项目档案：`E:\工作台\README.md`、`E:\工作台\项目进度.md`、`E:\工作台\搭建记录.md`
+- 项目档案：`E:\工作台\README.md`；搭建记录与项目进度已移入知识库：`04-资产/20261221-流程-Park Studio工作台搭建记录-v1.md`、`04-资产/20261221-数据-Park Studio工作台项目进度-v1.md`
 - 源码：`E:\工作台\park-studio`（上游 <https://github.com/zinan92/park-studio>）
 - 配置与数据：`C:\Users\Administrator\.park-studio\config.yaml`、`studio.db`
 - 知识库目录对应：`00-目录说明.md` →「`07-ai日报` 与 Park Studio 的对应」
