@@ -1,4 +1,4 @@
-# 流程-Park Studio工作台安装与配置-v1
+# 20261221-流程-Park Studio工作台安装与配置-v1
 
 - 来源项目：无（`E:\工作台` 工作台搭建，2026-12-21）
 - 沉淀日期：2026-12-21
@@ -115,7 +115,7 @@ curl --noproxy '*' http://127.0.0.1:8792/api/health   # {"ok":true,...}
 curl --noproxy '*' -o /dev/null -w "%{http_code}" http://127.0.0.1:8792/   # 200
 ```
 
-`doctor` 期望：Python / 核心依赖 / 数据目录 / FFmpeg / faster-whisper / yt-dlp / Chrome / 知识库 / codex 全 OK。
+`doctor` 期望：Python / 核心依赖 / 数据目录 / FFmpeg / faster-whisper / yt-dlp / Chrome / 知识库 / AI 引擎（`agy` 或 `codex`）全 OK。
 
 ## 三、对上游源码的唯一改动
 
@@ -192,20 +192,7 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 
 ## 七、踩坑记录
 
-| 问题                                      | 原因                                | 解决                                                                       |
-| --------------------------------------- | --------------------------------- | ------------------------------------------------------------------------ |
-| `git clone` 报 502 CONNECT tunnel failed | 沙箱带 `HTTP_PROXY`，代理不放行 github.com | `env -u HTTP_PROXY ...` 去掉代理，或 `curl --noproxy '*'` 走 codeload           |
-| 去掉代理后 `Connection was reset`            | 本机直连 github.com 被重置               | 用 codeload 下 tarball；或显式 `-c http.proxy=http://127.0.0.1:10808` 走 v2rayN |
-| 控制台中文乱码                                 | Windows 控制台默认 GBK                 | `PYTHONUTF8=1`、`PYTHONIOENCODING=utf-8`                                  |
-| doctor 报 Chrome 缺失但本机已装                 | `_detect_chrome()` 只认 macOS 路径    | 改 `deps.py` 优先用 `cdp.find_chrome_binary()`                               |
-| 默认 AI 引擎 `gemini` 不可用                   | 本机只装了 `agy`/`codex`               | 改 `aiBackend: codex`                                                     |
-| `mlx-whisper` 不可用                       | 仅 Apple Silicon                   | 装 faster-whisper 到 D 盘并改 `transcribeEngine`                              |
-| `pip --target D:\...` 后 venv 导入不到       | target 目录不在 `sys.path`            | venv 里加 `.pth` 写入两个 D 盘路径                                                |
-| `.pth` 路径写成 `/` 或首行被转义                  | bash printf 把 `\` 转义              | 用 Write/Edit 工具直接写文件内容                                                   |
-| 自启 bat 中文路径乱码                           | cmd 按 ANSI(GBK) 读 bat             | 以 GBK 编码写 Startup bat；别加 `chcp 65001`                                    |
-| 建 `.lnk` / `schtasks` 被拦                | 安全策略                              | 启动文件夹直接放 `.bat`                                                          |
-| 冷启动后出现两个 python 进程                      | 旧后台任务与会话回收竞争                      | `taskkill //PID <pid> //F` 留一个；启动脚本自带 health 探测防止重复启动                    |
-| 模型缓存占 C 盘                               | 默认 `~/.cache/huggingface`         | 可设 `HF_HOME=D:\faster-whisper\models`（可选）                                |
+全轮次踩坑（含网络代理、GBK 批处理、Windows Chrome 检测、venv `.pth`、模型缓存、服务被回收、watcher 锁等）已统一汇总到 `04-资产/20261221-流程-Park Studio工作台搭建记录-v1.md` 的「二、踩坑与解决」，此处不再重复维护，避免两处不一致。
 
 ## 八、运维速查
 
@@ -221,16 +208,11 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 | 切换 AI 引擎 | `aiBackend: codex` ↔ `agy`，重启服务 |
 | 数据备份 | 备份 `C:\Users\Administrator\.park-studio\`（config.yaml + studio.db） |
 
-## 九、剩余待办（截至 2026-12-21 22:37）
+## 九、使用前检查（当前进度与待办不在此重复）
 
-- [x] 首次引导（`onboardingDone: true`、`needsOnboarding: false`）
-- [x] 专用 Chrome CDP `:9333` 实测拉起并登录（18:09–18:17 体检通过）：抖音（麦同学 · 69 粉 · 8 作品）、小红书（0 粉，作品未解析到）、视频号（小严中午不发财 · 5 粉 · 10 作品）、微信公众号（后台正常 · 1 粉）
-- [ ] 页面逐页验证（选题 / 剪辑 / 发布 / 运营 / 复盘 / 系统；只验过 health、首页、知识库接口）
-- [ ] faster-whisper 实际转写一条（模块可导入，缓存里已有 small / large-v3-turbo，未实跑）
-- [ ] yt-dlp 实际解析一条真实链接；`agy` / `codex` 实际生成一次
-- [ ] 写入首篇 AI 日报 `07-ai日报/2026-12-21.md` 验证日报页（当前 `newsletterIssue: null`）
-- [ ] 其余 8 个平台体检/登录（bilibili、youtube、x、tiktok、instagram、threads、linkedin、meta；海外平台默认未启用）
-- [ ] （可选）服务离线页面提示 + 运行日志落盘（`E:\工作台\logs\server.log`）、`modules.kline` 开关、模型缓存挪 D 盘、`D:\yt-dlp\bin` 放进 PATH
+- 首次引导、4 平台登录已实测通过；当前状态、环境体检与剩余待办统一维护在 `02-项目/20261221-Park Studio工作台搭建.md`，此处不再重复，避免两处不一致。
+- 换机器/重装时仍建议逐项确认：`doctor` 全绿 → 首页 200 → 首次引导 → 专用 Chrome 拉起与平台登录 → 逐页点一遍功能 → 三条链路各跑一次（yt-dlp 解析 / faster-whisper 转写 / `agy` 生成）。
+- 已知可选优化：服务离线页面提示 + 运行日志落盘（`E:\工作台\logs\server.log`）、`modules.kline` 开关、模型缓存挪 D 盘（`HF_HOME`）、`D:\yt-dlp\bin` 放进 PATH。
 
 ## 十、相关资料位置
 
@@ -238,4 +220,19 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 - 源码：`E:\工作台\park-studio`（上游 <https://github.com/zinan92/park-studio>）
 - 配置与数据：`C:\Users\Administrator\.park-studio\config.yaml`、`studio.db`
 - 知识库目录对应：`00-目录说明.md` →「`07-ai日报` 与 Park Studio 的对应」
-- 同类文档：`04-资产/流程-Claudian接入本地CLI并启用模型-v1.md`（同样涉及 `agy`/`codex` 本机 CLI）
+- 同类文档：`04-资产/20261220-流程-Claudian接入本地CLI并启用模型-v1.md`（同样涉及 `agy`/`codex` 本机 CLI）
+
+## 附录：上游源码模块速览（供后续查阅）
+
+- 入口：`src/park_studio/server.py`（CLI：`serve` / `doctor` / `cookies` / `mcp` / `static`）
+- Web 应用：`src/park_studio/app.py`（FastAPI）+ `src/park_studio/static/`（前端 js/css）
+- 主要模块：
+  - `cdp.py` — Chrome DevTools Protocol 客户端、Cookie 导出/导入、专用 Chrome 拉起
+  - `publisher.py` / `platforms.py` / `platform_cli.py` — 多平台发布与填表
+  - `cutter.py` / `videocut.py` / `covers.py` / `editroom.py` — 剪辑、封面、Editroom 桥接
+  - `benchmarks.py` / `dailies.py` / `metrics.py` / `operations.py` / `proactive.py` — 对标拆解、日报、指标、主动性引擎
+  - `mcp_server.py` — MCP 接入（`park-studio mcp install <antigravity|claude|codex|cursor>`）
+  - `deps.py` — 依赖体检与一键安装（pip / brew）
+  - `daemon.py` — macOS launchd 开机自启
+  - `vault.py` — Obsidian 知识库只读挂载
+  - `config.py` — 配置读写，数据目录由环境变量 `PARK_STUDIO_DATA` 控制（默认 `~/.park-studio`）
