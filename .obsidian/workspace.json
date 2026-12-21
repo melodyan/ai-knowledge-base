@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02-项目/20261215-封面制作Skill.md",
+                "file": "04-资产/结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "20261215-封面制作Skill"
+              "title": "结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "02-项目/20261215-封面制作Skill.md",
+                "file": "04-资产/结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "02-项目/20261215-封面制作Skill.md",
+                "file": "04-资产/结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "02-项目/20261215-封面制作Skill.md",
+                "file": "04-资产/结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -215,8 +215,9 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "6afcf271dfe182a9",
+  "active": "61157a2901229a94",
   "lastOpenFiles": [
+    "02-项目/20261215-封面制作Skill.md",
     "06-ai日报/_模板.md",
     "06-ai日报",
     "04-资产/结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1.md",
@@ -242,7 +243,6 @@
     "04-资产/口播文案/20261216-脚本-Antigravity安装三道坎-v1.md",
     "03-外部资源/抖音-社区自律公约与AI内容规范-202612.md",
     "02-项目/20261215-自动剪辑Skill.md",
-    "02-项目/20261215-封面制作Skill.md",
     "01-灵感库/20261215-做事只做到60分.md",
     "04-资产/方案/自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_通俗版设计方案.md",
     "04-资产/方案/自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_材料.md",
