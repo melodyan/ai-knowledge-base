@@ -192,20 +192,20 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 
 ## 七、踩坑记录
 
-| 问题 | 原因 | 解决 |
-|---|---|---|
-| `git clone` 报 502 CONNECT tunnel failed | 沙箱带 `HTTP_PROXY`，代理不放行 github.com | `env -u HTTP_PROXY ...` 去掉代理，或 `curl --noproxy '*'` 走 codeload |
-| 去掉代理后 `Connection was reset` | 本机直连 github.com 被重置 | 用 codeload 下 tarball；或显式 `-c http.proxy=http://127.0.0.1:10808` 走 v2rayN |
-| 控制台中文乱码 | Windows 控制台默认 GBK | `PYTHONUTF8=1`、`PYTHONIOENCODING=utf-8` |
-| doctor 报 Chrome 缺失但本机已装 | `_detect_chrome()` 只认 macOS 路径 | 改 `deps.py` 优先用 `cdp.find_chrome_binary()` |
-| 默认 AI 引擎 `gemini` 不可用 | 本机只装了 `agy`/`codex` | 改 `aiBackend: codex` |
-| `mlx-whisper` 不可用 | 仅 Apple Silicon | 装 faster-whisper 到 D 盘并改 `transcribeEngine` |
-| `pip --target D:\...` 后 venv 导入不到 | target 目录不在 `sys.path` | venv 里加 `.pth` 写入两个 D 盘路径 |
-| `.pth` 路径写成 `/` 或首行被转义 | bash printf 把 `\` 转义 | 用 Write/Edit 工具直接写文件内容 |
-| 自启 bat 中文路径乱码 | cmd 按 ANSI(GBK) 读 bat | 以 GBK 编码写 Startup bat；别加 `chcp 65001` |
-| 建 `.lnk` / `schtasks` 被拦 | 安全策略 | 启动文件夹直接放 `.bat` |
-| 冷启动后出现两个 python 进程 | 旧后台任务与会话回收竞争 | `taskkill //PID <pid> //F` 留一个；启动脚本自带 health 探测防止重复启动 |
-| 模型缓存占 C 盘 | 默认 `~/.cache/huggingface` | 可设 `HF_HOME=D:\faster-whisper\models`（可选） |
+| 问题                                      | 原因                                | 解决                                                                       |
+| --------------------------------------- | --------------------------------- | ------------------------------------------------------------------------ |
+| `git clone` 报 502 CONNECT tunnel failed | 沙箱带 `HTTP_PROXY`，代理不放行 github.com | `env -u HTTP_PROXY ...` 去掉代理，或 `curl --noproxy '*'` 走 codeload           |
+| 去掉代理后 `Connection was reset`            | 本机直连 github.com 被重置               | 用 codeload 下 tarball；或显式 `-c http.proxy=http://127.0.0.1:10808` 走 v2rayN |
+| 控制台中文乱码                                 | Windows 控制台默认 GBK                 | `PYTHONUTF8=1`、`PYTHONIOENCODING=utf-8`                                  |
+| doctor 报 Chrome 缺失但本机已装                 | `_detect_chrome()` 只认 macOS 路径    | 改 `deps.py` 优先用 `cdp.find_chrome_binary()`                               |
+| 默认 AI 引擎 `gemini` 不可用                   | 本机只装了 `agy`/`codex`               | 改 `aiBackend: codex`                                                     |
+| `mlx-whisper` 不可用                       | 仅 Apple Silicon                   | 装 faster-whisper 到 D 盘并改 `transcribeEngine`                              |
+| `pip --target D:\...` 后 venv 导入不到       | target 目录不在 `sys.path`            | venv 里加 `.pth` 写入两个 D 盘路径                                                |
+| `.pth` 路径写成 `/` 或首行被转义                  | bash printf 把 `\` 转义              | 用 Write/Edit 工具直接写文件内容                                                   |
+| 自启 bat 中文路径乱码                           | cmd 按 ANSI(GBK) 读 bat             | 以 GBK 编码写 Startup bat；别加 `chcp 65001`                                    |
+| 建 `.lnk` / `schtasks` 被拦                | 安全策略                              | 启动文件夹直接放 `.bat`                                                          |
+| 冷启动后出现两个 python 进程                      | 旧后台任务与会话回收竞争                      | `taskkill //PID <pid> //F` 留一个；启动脚本自带 health 探测防止重复启动                    |
+| 模型缓存占 C 盘                               | 默认 `~/.cache/huggingface`         | 可设 `HF_HOME=D:\faster-whisper\models`（可选）                                |
 
 ## 八、运维速查
 
