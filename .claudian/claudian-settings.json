@@ -1,0 +1,1456 @@
+{
+  "userName": "",
+  "permissionMode": "auto",
+  "model": "haiku",
+  "effortLevel": "high",
+  "serviceTier": "default",
+  "enableAutoTitleGeneration": true,
+  "titleGenerationLocale": "",
+  "titleGenerationModel": "",
+  "showTabTitlesByDefault": true,
+  "chatFontScale": 100,
+  "excludedTags": [],
+  "mediaFolder": "",
+  "systemPrompt": "",
+  "sharedEnvironmentVariables": "",
+  "envSnippets": [],
+  "keyboardNavigation": {
+    "scrollUpKey": "w",
+    "scrollDownKey": "s",
+    "focusInputKey": "i"
+  },
+  "requireCommandOrControlEnterToSend": false,
+  "locale": "en",
+  "providerConfigs": {
+    "antigravity": {
+      "cliPathsByHost": {},
+      "enabled": true,
+      "environmentHash": "runtime-input:v1:0926790469e13af2269d2ed8cef86949c0908776b9ce019f58d588cae4c53fe5",
+      "environmentVariables": "",
+      "installationMethodsByHost": {},
+      "modelAliases": {},
+      "preferredReasoningByModel": {},
+      "visibleModels": [
+        "gemini-4-neon",
+        "gemini-4-carbon",
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-pro-orchestrator-neon",
+        "gemini-pro-orchestrator",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "wslDistroOverridesByHost": {},
+      "selectedModelsByHost": {
+        "device-51227c3ce49444dbfac1ccd224e1d39654be1a441d79e4130b03e96df191caa0": {
+          "defaultModelId": null,
+          "models": [
+            {
+              "displayName": "Gemini Neon",
+              "rawId": "gemini-4-neon",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                },
+                {
+                  "label": "xHigh",
+                  "value": "xhigh"
+                }
+              ]
+            },
+            {
+              "displayName": "Gemini Carbon",
+              "rawId": "gemini-4-carbon",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                }
+              ]
+            },
+            {
+              "displayName": "Gemini Helium",
+              "rawId": "gemini-helium",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                },
+                {
+                  "label": "xHigh",
+                  "value": "xhigh"
+                }
+              ]
+            },
+            {
+              "displayName": "Gemini Hydrogen",
+              "rawId": "gemini-4-hydrogen",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                },
+                {
+                  "label": "xHigh",
+                  "value": "xhigh"
+                }
+              ]
+            },
+            {
+              "displayName": "Orchestrator (Neon)",
+              "rawId": "gemini-pro-orchestrator-neon",
+              "reasoningEfforts": []
+            },
+            {
+              "displayName": "Orchestrator (Carbon)",
+              "rawId": "gemini-pro-orchestrator",
+              "reasoningEfforts": []
+            },
+            {
+              "displayName": "Claude Opus 5.5",
+              "rawId": "claude-opus-5-5",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                }
+              ]
+            },
+            {
+              "displayName": "Claude Sonnet 5.5",
+              "rawId": "claude-sonnet-5-5",
+              "reasoningEfforts": [
+                {
+                  "label": "Low",
+                  "value": "low"
+                },
+                {
+                  "label": "Medium",
+                  "value": "medium"
+                },
+                {
+                  "label": "High",
+                  "value": "high"
+                }
+              ]
+            }
+          ],
+          "refreshedAt": 1797682203347
+        }
+      }
+    },
+    "claude": {
+      "installationMethodsByHost": {},
+      "wslDistroOverridesByHost": {},
+      "enabled": true,
+      "outputStyle": null,
+      "promptSuggestions": false,
+      "discoveredOutputStyles": [],
+      "cliPathsByHost": {},
+      "loadUserSettings": true,
+      "enableChrome": false,
+      "visibleModels": [],
+      "modelAliases": {},
+      "environmentVariables": "",
+      "environmentHash": "",
+      "selectedModels": []
+    },
+    "codex": {
+      "enabled": true,
+      "safeMode": "workspace-write",
+      "cliPathsByHost": {},
+      "modelAliases": {},
+      "visibleModels": [
+        "gpt-6.3-astra",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.1-terra",
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6-luna",
+        "gpt-5.6-luna"
+      ],
+      "responseStyle": "pragmatic",
+      "responseVerbosity": "default",
+      "reasoningSummary": "detailed",
+      "environmentVariables": "",
+      "environmentHash": "",
+      "installationMethodsByHost": {},
+      "wslDistroOverridesByHost": {},
+      "selectedModels": [
+        {
+          "model": "gpt-6.3-astra",
+          "displayName": "GPT-6.3 Astra",
+          "description": "Our most capable and intuitive model.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            },
+            {
+              "value": "ultra",
+              "description": "Maximum reasoning with automatic task delegation"
+            },
+            {
+              "value": "persistent",
+              "description": "Keep working on long-running tasks"
+            }
+          ],
+          "defaultReasoningEffort": "low",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "2x speed, increased usage"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": true
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "displayName": "GPT-6.2 Astra",
+          "description": "Previous generation model for complex coding and professional work.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            },
+            {
+              "value": "ultra",
+              "description": "Maximum reasoning with automatic task delegation"
+            }
+          ],
+          "defaultReasoningEffort": "low",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "2x speed, increased usage"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "displayName": "GPT-6.2 Sol",
+          "description": "Fast, go-to model for coding and everyday work.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            },
+            {
+              "value": "ultra",
+              "description": "Maximum reasoning with automatic task delegation"
+            }
+          ],
+          "defaultReasoningEffort": "low",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "2x speed, increased usage"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "displayName": "GPT-6.1 Terra",
+          "description": "Efficient model that excels at visual understanding and computer use.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            },
+            {
+              "value": "ultra",
+              "description": "Maximum reasoning with automatic task delegation"
+            }
+          ],
+          "defaultReasoningEffort": "low",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "1.5x speed"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        },
+        {
+          "model": "gpt-6.1-sol",
+          "displayName": "GPT-6.1 Sol",
+          "description": "Previous generation model for coding and everyday work.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            },
+            {
+              "value": "ultra",
+              "description": "Maximum reasoning with automatic task delegation"
+            }
+          ],
+          "defaultReasoningEffort": "low",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "2x speed, increased usage"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        },
+        {
+          "model": "gpt-6-astra",
+          "displayName": "GPT-6 Astra",
+          "description": "Previous generation model for complex coding and professional work.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            },
+            {
+              "value": "ultra",
+              "description": "Maximum reasoning with automatic task delegation"
+            }
+          ],
+          "defaultReasoningEffort": "low",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "2x speed, increased usage"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        },
+        {
+          "model": "gpt-6-sol",
+          "displayName": "GPT-6 Sol",
+          "description": "Legacy model for coding and everyday work.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            },
+            {
+              "value": "ultra",
+              "description": "Maximum reasoning with automatic task delegation"
+            }
+          ],
+          "defaultReasoningEffort": "medium",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "1.5x speed"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        },
+        {
+          "model": "gpt-6-luna",
+          "displayName": "GPT-6 Luna",
+          "description": "Fast and affordable model for easier tasks.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            }
+          ],
+          "defaultReasoningEffort": "medium",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "1.5x speed"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        },
+        {
+          "model": "gpt-5.6-luna",
+          "displayName": "GPT-5.6 Luna",
+          "description": "Legacy fast model for simpler tasks.",
+          "supportedReasoningEfforts": [
+            {
+              "value": "low",
+              "description": "Fast responses with lighter reasoning"
+            },
+            {
+              "value": "medium",
+              "description": "Balances speed and reasoning depth for everyday tasks"
+            },
+            {
+              "value": "high",
+              "description": "Greater reasoning depth for complex problems"
+            },
+            {
+              "value": "xhigh",
+              "description": "Extra high reasoning depth for complex problems"
+            },
+            {
+              "value": "max",
+              "description": "Maximum reasoning depth for the hardest problems"
+            }
+          ],
+          "defaultReasoningEffort": "medium",
+          "serviceTiers": [
+            {
+              "id": "priority",
+              "name": "Fast",
+              "description": "1.5x speed, increased usage"
+            }
+          ],
+          "defaultServiceTier": null,
+          "inputModalities": [
+            "text",
+            "image"
+          ],
+          "isDefault": false
+        }
+      ]
+    },
+    "deepseek": {
+      "installationMethodsByHost": {},
+      "wslDistroOverridesByHost": {},
+      "enabled": true,
+      "codeMode": false,
+      "presetPlugins": "",
+      "cliPathsByHost": {},
+      "environmentVariables": "",
+      "environmentHash": "",
+      "visibleModels": [
+        "deepseek:baomiao-oneapi/Mimo-V2.6-Flash%20(0.40x)",
+        "deepseek:baomiao-oneapi/DeepSeek-V4.1-Flash%201017(1.20x)",
+        "deepseek:baomiao-oneapi/Deepseek-V4-Pro%20(3.60x)",
+        "deepseek:baomiao-oneapi/GLM-5.3%20(3.20x)",
+        "deepseek:baomiao-oneapi/Hy4%20(2.4x)",
+        "deepseek:baomiao-oneapi/Hy4-Flash%20(0.20x)",
+        "deepseek:baomiao-oneapi/GLM-5.3-Flash%20(0.32x)",
+        "deepseek:baomiao-oneapi/GLM-5.4%20(3.20x)",
+        "deepseek:baomiao-oneapi/Kimi-K2.7%20(2.60x)",
+        "deepseek:baomiao-oneapi/Kimi-K3%20(8.00x)",
+        "deepseek:baomiao-oneapi/Kimi-K3.1-Pro%20(5.20x)",
+        "deepseek:baomiao-oneapi/Mimo-V2.6-Pro%20(1.20x)",
+        "deepseek:baomiao-oneapi/MiniMax-M3%20(1.84x)",
+        "deepseek:baomiao-oneapi/MiniMax-M3.1-Flash%20(1.84x)",
+        "deepseek:baomiao-oneapi/MiniMax-M4%20(2.00x)",
+        "deepseek:baomiao-oneapi/Qwen3.8-Flash%20(0.52x)",
+        "deepseek:baomiao-oneapi/Qwen3.8-Max%20(4.80x)",
+        "deepseek:baomiao-oneapi/Qwen4-Max%20(4.00x)"
+      ],
+      "modelAliases": {},
+      "preferredReasoningByModel": {},
+      "selectedModels": [
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Mimo-V2.6-Flash%20(0.40x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Mimo-V2.6-Flash (0.40x)",
+          "label": "Mimo-V2.6-Flash (0.40x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/DeepSeek-V4.1-Flash%201017(1.20x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "DeepSeek-V4.1-Flash 1017(1.20x)",
+          "label": "DeepSeek-V4.1-Flash 1017(1.20x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Deepseek-V4-Pro%20(3.60x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Deepseek-V4-Pro (3.60x)",
+          "label": "Deepseek-V4-Pro (3.60x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/GLM-5.3%20(3.20x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "GLM-5.3 (3.20x)",
+          "label": "GLM-5.3 (3.20x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/GLM-5.3-Flash%20(0.32x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "GLM-5.3-Flash (0.32x)",
+          "label": "GLM-5.3-Flash (0.32x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/GLM-5.4%20(3.20x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "GLM-5.4 (3.20x)",
+          "label": "GLM-5.4 (3.20x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Hy4%20(2.4x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Hy4 (2.4x)",
+          "label": "Hy4 (2.4x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Hy4-Flash%20(0.20x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Hy4-Flash (0.20x)",
+          "label": "Hy4-Flash (0.20x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Kimi-K2.7%20(2.60x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Kimi-K2.7 (2.60x)",
+          "label": "Kimi-K2.7 (2.60x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Kimi-K3%20(8.00x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Kimi-K3 (8.00x)",
+          "label": "Kimi-K3 (8.00x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Kimi-K3.1-Pro%20(5.20x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Kimi-K3.1-Pro (5.20x)",
+          "label": "Kimi-K3.1-Pro (5.20x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Mimo-V2.6-Pro%20(1.20x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Mimo-V2.6-Pro (1.20x)",
+          "label": "Mimo-V2.6-Pro (1.20x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/MiniMax-M3%20(1.84x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "MiniMax-M3 (1.84x)",
+          "label": "MiniMax-M3 (1.84x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/MiniMax-M3.1-Flash%20(1.84x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "MiniMax-M3.1-Flash (1.84x)",
+          "label": "MiniMax-M3.1-Flash (1.84x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/MiniMax-M4%20(2.00x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "MiniMax-M4 (2.00x)",
+          "label": "MiniMax-M4 (2.00x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Qwen3.8-Flash%20(0.52x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Qwen3.8-Flash (0.52x)",
+          "label": "Qwen3.8-Flash (0.52x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Qwen3.8-Max%20(4.80x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Qwen3.8-Max (4.80x)",
+          "label": "Qwen3.8-Max (4.80x)",
+          "reasoning": [],
+          "available": true
+        },
+        {
+          "encodedId": "deepseek:baomiao-oneapi/Qwen4-Max%20(4.00x)",
+          "provider": "baomiao-oneapi",
+          "providerName": "暴喵API",
+          "id": "Qwen4-Max (4.00x)",
+          "label": "Qwen4-Max (4.00x)",
+          "reasoning": [],
+          "available": true
+        }
+      ]
+    },
+    "grok": {
+      "installationMethodsByHost": {},
+      "wslDistroOverridesByHost": {},
+      "cliPathsByHost": {},
+      "enabled": false,
+      "environmentHash": "",
+      "environmentVariables": "",
+      "modelAliases": {},
+      "preferredReasoningByModel": {},
+      "visibleModels": [],
+      "selectedModelsByHost": {}
+    },
+    "opencode": {
+      "installationMethodsByHost": {},
+      "wslDistroOverridesByHost": {},
+      "cliPathsByHost": {},
+      "enabled": true,
+      "environmentHash": "",
+      "environmentVariables": "",
+      "modelAliases": {},
+      "preferredThinkingByModel": {},
+      "thinkingOptionsByModel": {
+        "opencode/subq-savant-1.4-free": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Max",
+            "value": "max"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "opencode/nemotron-3.5-super-vl-free": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "Minimal",
+            "value": "minimal"
+          },
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "xHigh",
+            "value": "xhigh"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "opencode/nemotron-3.5-lightning-free": [],
+        "opencode/muse-ember-1.1-free": [
+          {
+            "label": "Minimal",
+            "value": "minimal"
+          },
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Max",
+            "value": "max"
+          },
+          {
+            "label": "xHigh",
+            "value": "xhigh"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "opencode/hy4-flash-free": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "opencode/mimo-v2.6-flash-free": [],
+        "opencode/iceman-free": [],
+        "opencode/flint-v1.1-free": [],
+        "opencode/deepseek-v4.1-flash-free": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Max",
+            "value": "max"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "opencode/big-pickle": [],
+        "baomiao-oneapi/Qwen4-Max (4.00x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Qwen3.8-Max (4.80x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Qwen3.8-Flash (0.52x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/MiniMax-M3.1-Flash (1.84x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/MiniMax-M4 (2.00x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/MiniMax-M3 (1.84x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Mimo-V2.6-Pro (1.20x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Mimo-V2.6-Flash (0.40x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Kimi-K3.1-Pro (5.20x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Kimi-K3 (8.00x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Kimi-K2.7 (2.60x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Hy4-Flash (0.20x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Hy4 (2.4x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/GLM-5.4 (3.20x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/GLM-5.3-Flash (0.32x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/GLM-5.3 (3.20x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ],
+        "baomiao-oneapi/Deepseek-V4-Pro (3.60x)": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
+        ]
+      },
+      "visibleModels": [
+        "opencode/subq-savant-1.4-free",
+        "opencode/nemotron-3.5-super-vl-free",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/muse-ember-1.1-free",
+        "opencode/hy4-flash-free",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/iceman-free",
+        "opencode/flint-v1.1-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle",
+        "baomiao-oneapi/Qwen4-Max (4.00x)",
+        "baomiao-oneapi/Qwen3.8-Max (4.80x)",
+        "baomiao-oneapi/Qwen3.8-Flash (0.52x)",
+        "baomiao-oneapi/MiniMax-M3.1-Flash (1.84x)",
+        "baomiao-oneapi/MiniMax-M4 (2.00x)",
+        "baomiao-oneapi/MiniMax-M3 (1.84x)",
+        "baomiao-oneapi/Mimo-V2.6-Pro (1.20x)",
+        "baomiao-oneapi/Mimo-V2.6-Flash (0.40x)",
+        "baomiao-oneapi/Kimi-K3.1-Pro (5.20x)",
+        "baomiao-oneapi/Kimi-K3 (8.00x)",
+        "baomiao-oneapi/Kimi-K2.7 (2.60x)",
+        "baomiao-oneapi/Hy4-Flash (0.20x)",
+        "baomiao-oneapi/Hy4 (2.4x)",
+        "baomiao-oneapi/GLM-5.4 (3.20x)",
+        "baomiao-oneapi/GLM-5.3-Flash (0.32x)",
+        "baomiao-oneapi/GLM-5.3 (3.20x)",
+        "baomiao-oneapi/Deepseek-V4-Pro (3.60x)"
+      ],
+      "selectedModels": [
+        {
+          "label": "OpenCode/DeepSeek V4.1 Flash 1214 Free",
+          "rawId": "opencode/deepseek-v4.1-flash-free"
+        },
+        {
+          "label": "OpenCode/Muse Ember 1.1 Free",
+          "rawId": "opencode/muse-ember-1.1-free"
+        },
+        {
+          "label": "OpenCode/SubQ Savant 1.4 Free",
+          "rawId": "opencode/subq-savant-1.4-free"
+        },
+        {
+          "label": "OpenCode/Flint 1.1 Free",
+          "rawId": "opencode/flint-v1.1-free"
+        },
+        {
+          "label": "OpenCode/Hy4 flash Free",
+          "rawId": "opencode/hy4-flash-free"
+        },
+        {
+          "label": "OpenCode/Iceman Free",
+          "rawId": "opencode/iceman-free"
+        },
+        {
+          "label": "OpenCode/Nemotron 3.5 Super VL Free",
+          "rawId": "opencode/nemotron-3.5-super-vl-free"
+        },
+        {
+          "label": "OpenCode/MiMo-V2.6-Flash Free",
+          "rawId": "opencode/mimo-v2.6-flash-free"
+        },
+        {
+          "label": "OpenCode/Nemotron 3.5 Lightning Free",
+          "rawId": "opencode/nemotron-3.5-lightning-free"
+        },
+        {
+          "label": "OpenCode/Big Pickle",
+          "rawId": "opencode/big-pickle"
+        },
+        {
+          "label": "暴喵API/Deepseek-V4-Pro (3.60x)",
+          "rawId": "baomiao-oneapi/Deepseek-V4-Pro (3.60x)"
+        },
+        {
+          "label": "暴喵API/GLM-5.3 (3.20x)",
+          "rawId": "baomiao-oneapi/GLM-5.3 (3.20x)"
+        },
+        {
+          "label": "暴喵API/GLM-5.3-Flash (0.32x)",
+          "rawId": "baomiao-oneapi/GLM-5.3-Flash (0.32x)"
+        },
+        {
+          "label": "暴喵API/GLM-5.4 (3.20x)",
+          "rawId": "baomiao-oneapi/GLM-5.4 (3.20x)"
+        },
+        {
+          "label": "暴喵API/Hy4 (2.4x)",
+          "rawId": "baomiao-oneapi/Hy4 (2.4x)"
+        },
+        {
+          "label": "暴喵API/Hy4-Flash (0.20x)",
+          "rawId": "baomiao-oneapi/Hy4-Flash (0.20x)"
+        },
+        {
+          "label": "暴喵API/Kimi-K2.7 (2.60x)",
+          "rawId": "baomiao-oneapi/Kimi-K2.7 (2.60x)"
+        },
+        {
+          "label": "暴喵API/Kimi-K3 (8.00x)",
+          "rawId": "baomiao-oneapi/Kimi-K3 (8.00x)"
+        },
+        {
+          "label": "暴喵API/Kimi-K3.1-Pro (5.20x)",
+          "rawId": "baomiao-oneapi/Kimi-K3.1-Pro (5.20x)"
+        },
+        {
+          "label": "暴喵API/Mimo-V2.6-Flash (0.40x)",
+          "rawId": "baomiao-oneapi/Mimo-V2.6-Flash (0.40x)"
+        },
+        {
+          "label": "暴喵API/Mimo-V2.6-Pro (1.20x)",
+          "rawId": "baomiao-oneapi/Mimo-V2.6-Pro (1.20x)"
+        },
+        {
+          "label": "暴喵API/MiniMax-M3 (1.84x)",
+          "rawId": "baomiao-oneapi/MiniMax-M3 (1.84x)"
+        },
+        {
+          "label": "暴喵API/MiniMax-M3.1-Flash (1.84x)",
+          "rawId": "baomiao-oneapi/MiniMax-M3.1-Flash (1.84x)"
+        },
+        {
+          "label": "暴喵API/MiniMax-M4 (2.00x)",
+          "rawId": "baomiao-oneapi/MiniMax-M4 (2.00x)"
+        },
+        {
+          "label": "暴喵API/Qwen3.8-Flash (0.52x)",
+          "rawId": "baomiao-oneapi/Qwen3.8-Flash (0.52x)"
+        },
+        {
+          "label": "暴喵API/Qwen3.8-Max (4.80x)",
+          "rawId": "baomiao-oneapi/Qwen3.8-Max (4.80x)"
+        },
+        {
+          "label": "暴喵API/Qwen4-Max (4.00x)",
+          "rawId": "baomiao-oneapi/Qwen4-Max (4.00x)"
+        }
+      ]
+    },
+    "pi": {
+      "installationMethodsByHost": {},
+      "wslDistroOverridesByHost": {},
+      "cliPathsByHost": {},
+      "enabled": false,
+      "environmentHash": "",
+      "environmentVariables": "",
+      "modelAliases": {},
+      "preferredThinkingByModel": {},
+      "visibleModels": [],
+      "selectedModels": []
+    }
+  },
+  "settingsProvider": "claude",
+  "lastSelectedChatModel": {
+    "providerId": "opencode",
+    "model": "opencode:opencode/deepseek-v4.1-flash-free"
+  },
+  "inlineEditModel": null,
+  "savedProviderModel": {
+    "antigravity": "antigravity/gemini-4-neon"
+  },
+  "savedProviderEffort": {
+    "antigravity": "high"
+  },
+  "savedProviderServiceTier": {},
+  "savedProviderPermissionMode": {
+    "claude": "auto",
+    "antigravity": "normal"
+  },
+  "autoScrollMode": "prompt",
+  "enableFlavorTexts": true,
+  "deferMathRenderingDuringStreaming": true,
+  "enableWidgets": true,
+  "pluginRenderedFenceLanguages": [],
+  "expandFileEditsByDefault": false,
+  "chatViewPlacement": "right-sidebar",
+  "enableZenMode": true,
+  "zenModePosition": null,
+  "enableDualPane": true,
+  "dualPaneSide": "right",
+  "restoreTabsOnStartup": true,
+  "allowPluginAPIActions": false,
+  "skillsSynced": false,
+  "sessionManagerOrganization": "list",
+  "sessionManagerSort": "last-updated",
+  "sessionAutoArchiveAfter": "off",
+  "sessionAutoArchiveProjectSessions": false,
+  "pinnedLinkedContentPaths": [],
+  "hiddenCommands": []
+}

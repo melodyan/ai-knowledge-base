@@ -1,0 +1,247 @@
+{
+  "main": {
+    "id": "85699ea550598c1b",
+    "type": "split",
+    "children": [
+      {
+        "id": "929aaeb8f624488c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "84d760b3b327ca97",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "04-资产/口播文案/20261212-脚本-被判违规解封-v3.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "20261212-脚本-被判违规解封-v3"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "8d71cdb09c0837cb",
+    "type": "split",
+    "children": [
+      {
+        "id": "f5705f2f0db38b97",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "49349487e46b8fe3",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "095e34e5c2cb0687",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "a103d07522110506",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 431.8999938964844
+  },
+  "right": {
+    "id": "8e48613419ab172d",
+    "type": "split",
+    "children": [
+      {
+        "id": "864504034c25bddd",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "65215191facee4f0",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "04-资产/口播文案/20261212-脚本-被判违规解封-v3.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "44715bcaa4232eab",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "04-资产/口播文案/20261212-脚本-被判违规解封-v3.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "0001ce430715d10e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "5d0289ab48c424af",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "e4dd620d1aaa1cc2",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "04-资产/口播文案/20261212-脚本-被判违规解封-v3.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          },
+          {
+            "id": "6afcf271dfe182a9",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "claudian-view",
+              "state": {
+                "tabWorkspace": {
+                  "version": 1,
+                  "openTabs": [
+                    {
+                      "tabId": "tab-1797728903013-5hcs0t5",
+                      "conversationId": "conv-1797728963044-0nblps6np"
+                    }
+                  ],
+                  "activeTabId": "tab-1797728903013-5hcs0t5",
+                  "expandedTitleTabIds": [
+                    "tab-1797728903013-5hcs0t5"
+                  ]
+                }
+              },
+              "pinned": true,
+              "icon": "bot",
+              "title": "Claudian"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 553.5
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false,
+      "realclaudian:Open Claudian": false
+    }
+  },
+  "active": "49349487e46b8fe3",
+  "lastOpenFiles": [
+    "04-资产/口播文案/20261216-脚本-Antigravity安装三道坎-v1.md",
+    "04-资产/结论-抖音首条视频误判违规与申诉解封复盘-v1.md",
+    "04-资产/结论-抖音限流申诉失败复盘与避坑-v1.md",
+    "03-外部资源/抖音-社区自律公约与AI内容规范-202612.md",
+    "02-项目/20261215-自动剪辑Skill.md",
+    "02-项目/20261215-短视频生产流水线.md",
+    "02-项目/20261215-封面制作Skill.md",
+    "01-灵感库/20261215-做事只做到60分.md",
+    "04-资产/方案/自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_通俗版设计方案.md",
+    "04-资产/方案/自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_材料.md",
+    "04-资产/流程-Claudian接入本地CLI并启用模型-v1.md",
+    "04-资产/方案/自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_详细设计文档.md",
+    "04-资产/方案/自媒体口播自动化生产流水线_通俗版设计方案 - 副本.md",
+    "04-资产/方案/自媒体口播自动化生产流水线/自媒体口播自动化生产流水线_通俗版设计方案 - 副本.md",
+    "04-资产/方案/自媒体口播自动化生产流水线",
+    "04-资产/方案/自媒体口播自动化生产流水线_详细设计文档",
+    "04-资产/方案/新建文件夹",
+    "04-资产/方案/自媒体口播自动化生产流水线_通俗版设计方案.md",
+    "04-资产/结论-提词器选型与双机方案-v1.md",
+    "04-资产/方案/自媒体口播自动化生产流水线_详细设计文档.md",
+    "04-资产/方案/自媒体口播自动化生产流水线_落地执行方案.md",
+    "04-资产/方案/自媒体口播自动化生产流水线_通俗版方案.md",
+    "04-资产/方案",
+    "03-外部资源/_索引.md",
+    "01-灵感库/20261215-定稿后合规性审查.md",
+    "01-灵感库/20261215-做事没条理日更改不上.md"
+  ]
+}
