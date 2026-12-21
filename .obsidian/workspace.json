@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "05-归档/自动提交日报/_说明.md",
+                "file": "00-目录说明.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "_说明"
+              "title": "00-目录说明"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "05-归档/自动提交日报/_说明.md",
+                "file": "00-目录说明.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "05-归档/自动提交日报/_说明.md",
+                "file": "00-目录说明.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "05-归档/自动提交日报/_说明.md",
+                "file": "00-目录说明.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -217,6 +217,7 @@
   },
   "active": "2f08642b332dc1b3",
   "lastOpenFiles": [
+    "05-归档/自动提交日报/_说明.md",
     "00-目录说明.md",
     "04-资产/流程-Park Studio工作台安装与配置-v1.md",
     "02-项目/20261215-自动剪辑Skill.md",
@@ -230,7 +231,6 @@
     "06-ai日报/搞钱机会卡",
     "06-ai日报/剪藏",
     "06-ai日报/个人收藏",
-    "05-归档/自动提交日报/_说明.md",
     "04-资产/结论-Windows后台脚本自动提交弹出CMD窗口排查与修复-v1.md",
     "06-ai日报/_模板.md",
     "06-ai日报",
