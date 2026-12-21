@@ -57,8 +57,8 @@ def git(repo, args, timeout=60, data=None):
 ## 四、验证
 
 - `python -m py_compile watcher.py` 语法通过。
-- 重启计划任务后 `logs/watcher.log` 正常输出 `watcher 启动 pid=…`，提交/推送功能不受影响。
-- 视觉验证：修复后桌面不再出现周期性 CMD 黑窗（修复前修复后对比即可确认）。
+- 重启计划任务后（pid 39324）`logs/watcher.log` 正常输出「watcher 启动」，提交/推送功能不受影响（提交 `5ee7b46` 已自动推送成功）。
+- 视觉验收：修复后桌面不再周期性闪现 CMD 黑窗。若仍有残留弹窗，按同样思路检查其他后台任务/启动项是否裸调了控制台程序。
 
 ## 五、预防清单（以后写 Windows 后台脚本照做）
 
