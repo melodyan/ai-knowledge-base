@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "85389629a8c916c9",
+        "id": "7f981e29e50ceb6e",
         "type": "tabs",
         "children": [
           {
-            "id": "61157a2901229a94",
+            "id": "2f08642b332dc1b3",
             "type": "leaf",
             "state": {
-              "type": "graph",
+              "type": "empty",
               "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
+              "icon": "lucide-file",
+              "title": "新标签页"
             }
           }
         ]
@@ -208,7 +208,7 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "61157a2901229a94",
+  "active": "2f08642b332dc1b3",
   "lastOpenFiles": [
     "00-目录说明.md",
     "04-资产/流程-Park Studio工作台安装与配置-v1.md",
