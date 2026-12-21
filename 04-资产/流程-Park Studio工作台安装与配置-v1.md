@@ -175,17 +175,17 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 
 ## 六、与本知识库的联动
 
-工作台只读扫描本库（`obsidianPath = E:/知识库/ai-knowledge-base`），扫描哪些子目录由 `config.yaml` 的 `obsidianFolders` 决定；2026-12-21 已全部指向 `06-ai日报` 系子目录：
+工作台只读扫描本库（`obsidianPath = E:/知识库/ai-knowledge-base`），扫描哪些子目录由 `config.yaml` 的 `obsidianFolders` 决定；2026-12-21 已全部指向 `07-ai日报` 系子目录：
 
 | 功能 | 配置键 | 目录 |
 |---|---|---|
-| AI 日报 | `newsletter` | `06-ai日报`（第一层，文件名 `2026-12-21.md`） |
-| 个人收藏 / 剪藏 | `saved` / `clippings` | `06-ai日报/个人收藏`、`06-ai日报/剪藏` |
-| 搞钱机会卡 | `pete` | `06-ai日报/搞钱机会卡`（配图放其下 `图/`） |
-| K 线日报 | `kline` | `06-ai日报/K线日报`（模块开关 `modules.kline` 仍为 false） |
-| 原始输出 | `writing` | `06-ai日报/Park原始输出` |
+| AI 日报 | `newsletter` | `07-ai日报`（第一层，文件名 `2026-12-21.md`） |
+| 个人收藏 / 剪藏 | `saved` / `clippings` | `07-ai日报/个人收藏`、`07-ai日报/剪藏` |
+| 搞钱机会卡 | `pete` | `07-ai日报/搞钱机会卡`（配图放其下 `图/`） |
+| K 线日报 | `kline` | `07-ai日报/K线日报`（模块开关 `modules.kline` 仍为 false） |
+| 原始输出 | `writing` | `07-ai日报/Park原始输出` |
 
-各目录文件规则见 `00-目录说明.md` 的「`06-ai日报` 与 Park Studio 的对应」一节。
+各目录文件规则见 `00-目录说明.md` 的「`07-ai日报` 与 Park Studio 的对应」一节。
 
 **写稿「仿照之前语气」的现状（源码核实）**：写稿/审稿提示词只注入两处——`positioningFile` 指向的定位 JSON，以及 `studio.db` 的 `said` 原话库（未静音、最新 12 条）；**放进知识库文件夹里的文案不会被写稿提示词扫到**（`kbEnabledFolders` 目前只影响知识库页检索）。想让它学历史语气，要么 `POST /api/said` 录原话，要么改源码把 `kbEnabledFolders` 注入提示词（待定）。
 
@@ -235,5 +235,5 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy -u ALL_PROXY -u al
 - 项目档案：`E:\工作台\README.md`、`E:\工作台\项目进度.md`、`E:\工作台\搭建记录.md`
 - 源码：`E:\工作台\park-studio`（上游 <https://github.com/zinan92/park-studio>）
 - 配置与数据：`C:\Users\Administrator\.park-studio\config.yaml`、`studio.db`
-- 知识库目录对应：`00-目录说明.md` →「`06-ai日报` 与 Park Studio 的对应」
+- 知识库目录对应：`00-目录说明.md` →「`07-ai日报` 与 Park Studio 的对应」
 - 同类文档：`04-资产/流程-Claudian接入本地CLI并启用模型-v1.md`（同样涉及 `agy`/`codex` 本机 CLI）
