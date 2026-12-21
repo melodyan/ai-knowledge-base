@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "4e31c9a3cce5ac6a",
+        "id": "31c2845a188e7589",
         "type": "tabs",
         "children": [
           {
-            "id": "9752ea79945e3363",
+            "id": "8377af2a0bc4b91f",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "04-资产/文案预审红线库/抖音.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "抖音"
+              "title": "新标签页"
             }
           }
         ]
@@ -99,7 +95,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "04-资产/文案预审红线库/抖音.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +113,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "04-资产/文案预审红线库/抖音.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +155,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "04-资产/文案预审红线库/抖音.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -215,8 +208,9 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "9752ea79945e3363",
+  "active": "8377af2a0bc4b91f",
   "lastOpenFiles": [
+    "04-资产/文案预审红线库/抖音.md",
     "04-资产/20261221-数据-Park Studio工作台项目进度-v1.md",
     "04-资产/20261221-流程-Park Studio工作台搭建记录-v1.md",
     "04-资产/20261221-流程-多Agent客户端接入ai-agent共享池-v1.md",
@@ -251,7 +245,6 @@
     "05-归档/[归档 2026-12-21] 原因=已过时_有新工具代替 → 20261215-短视频生产流水线.md",
     "02-项目/20261215-自动剪辑Skill.md",
     "02-项目/20261215-封面制作Skill.md",
-    "02-项目/20261215-短视频生产流水线.md",
-    "04-资产/流程-ParkStudio工作台本机安装-v1.md"
+    "02-项目/20261215-短视频生产流水线.md"
   ]
 }
