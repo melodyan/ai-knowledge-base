@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>纸上批注 · 不要重复造轮子 · 4∶3 横版封面</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{background:#141d25}
+main{width:1600px;height:1200px;overflow:hidden;position:relative;background:#f6f1de}
+main>*{position:absolute}
+.paper{width:1200px;height:2133.33px;left:200px;top:-466.665px;transform:rotate(-90deg)}
+svg{inset:0}
+.type{font-family:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:900;fill:#141d25}
+.ink{color:#141d25}
+</style>
+<main>
+<img class="paper" src="../剪辑复现/复用素材/01_暖白格纸.png">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+ <defs>
+  <filter id="sticker" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+   <feMorphology in="SourceAlpha" operator="dilate" radius="11" result="halo"/>
+   <feGaussianBlur in="halo" stdDeviation="1.5" result="edge"/>
+   <feComponentTransfer in="edge" result="matte"><feFuncA type="linear" slope="2" intercept="-.48"/></feComponentTransfer>
+   <feFlood flood-color="#fffdf4" result="white"/>
+   <feComposite in="white" in2="matte" operator="in" result="border"/>
+   <feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="stripe" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+   <path d="M6 0V30" stroke="#253843" stroke-width="11"/>
+  </pattern>
+ </defs>
+ <g stroke="#b1aa98" stroke-width="2" fill="none">
+  <circle cx="1200" cy="542" r="402"/><circle cx="1200" cy="542" r="418"/><circle cx="1200" cy="542" r="470"/>
+ </g>
+ <image href="../剪辑复现/复用素材/05_深墨齿轮.png" x="881" y="461" width="336" height="336" transform="rotate(-11 1049 629)"/>
+ <image href="../剪辑复现/复用素材/04_朱红齿轮.png" x="1262" y="32" width="457" height="457" transform="rotate(10 1491 260)"/>
+ <image href="../剪辑复现/复用素材/05_深墨齿轮.png" x="843" y="58" width="117" height="117" transform="rotate(12 901.5 116.5)"/>
+ <image href="subject.png" x="810" y="-188" width="792" height="1408" transform="rotate(-5 1206 520)" filter="url(#sticker)"/>
+ <g transform="rotate(-3 448 453)" class="type">
+  <text x="74" y="340" font-size="174" letter-spacing="-6" textLength="753" lengthAdjust="spacingAndGlyphs">AI 写的工具</text>
+  <text x="60" y="614" font-size="238" letter-spacing="-8" textLength="802" lengthAdjust="spacingAndGlyphs" style="fill:#e83e24">我全删了</text>
+  <image href="../剪辑复现/复用素材/19_墨色划线.png" preserveAspectRatio="none" x="76" y="667" width="760" height="62"/>
+ </g>
+ <g transform="translate(0 911) rotate(-2.6)" class="type">
+  <path d="M-40 10L136 7L324 13L440 8L915 6L1016 0L1690 3V400H-40Z" fill="#141d25"/>
+  <g transform="translate(150 0) scale(1.41)">
+   <g transform="translate(33 36) scale(.20)" fill="#ffd85c" fill-rule="evenodd">
+    <path d="M102 148H498L456 550H147ZM149 182L183 506H414L451 182Z"/>
+    <rect x="50" y="86" width="500" height="61" rx="22"/>
+    <path d="M210 94V40Q210 18 232 18H368Q390 18 390 40V94H341V58H259V94Z"/>
+    <path d="M214 225L230 460M300 225V460M386 225L370 460" stroke="#ffd85c" stroke-width="35"/>
+   </g>
+   <text x="179" y="130" style="fill:#fffdf4" font-size="99" textLength="688" lengthAdjust="spacingAndGlyphs" letter-spacing="-3">别再重复造轮子</text>
+  </g>
+  <rect x="-20" y="257" width="1710" height="144" fill="url(#stripe)"/>
+  <rect x="-20" y="239" width="1710" height="9" fill="#e83e24"/>
+ </g>
+</svg>
+</main>
