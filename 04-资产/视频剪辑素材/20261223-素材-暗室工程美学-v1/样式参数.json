@@ -1,0 +1,160 @@
+{
+  "schema": "style-1",
+  "id": "obsidian-editorial",
+  "name": "暗室工程美学",
+  "version": 1,
+  "tags": [
+    "真人口播",
+    "AI科技",
+    "个人复盘",
+    "效率方法",
+    "暗室磨砂",
+    "琥珀金",
+    "Neo-Rhodes"
+  ],
+  "sample": {
+    "file": "01-样例/暗室工程美学_9秒.mp4",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 267,
+    "duration": 8.9,
+    "audio": "AAC 48kHz stereo (-14.0 LUFS)",
+    "purpose": "仅作风格预览，禁止将人像、原句和音频当成换片默认素材"
+  },
+  "guide": "暗室工程美学_交给AI.md",
+  "editor": "04-模板/改字与排版.html",
+  "cli": "04-模板/生成暗室贴片.js",
+  "palette": {
+    "obsidian": "#0B0F17",
+    "glass": "rgba(11, 15, 23, 0.90)",
+    "ivory": "#F5F7FA",
+    "amber": "#FFB830",
+    "coral": "#FF5C5C",
+    "emerald": "#34D399",
+    "border": "rgba(255, 255, 255, 0.16)"
+  },
+  "fonts": {
+    "display": "Noto Sans SC",
+    "serif": "Noto Serif SC",
+    "mono": "Consolas, Noto Sans SC, Microsoft YaHei, sans-serif",
+    "subtitle_libass": "Microsoft YaHei"
+  },
+  "frame": {
+    "size": [1080, 1920],
+    "fps": 30,
+    "dotGrid": 32,
+    "origin": "左上原点，右、下为正"
+  },
+  "safeZones": {
+    "hud_top": [112, 215],
+    "face_no_fly": [420, 1340],
+    "chest_cards": [1350, 1575],
+    "subtitles": [1595, 1655],
+    "platform_bottom_avoid": [1665, 1920],
+    "platform_right_avoid_x": 920
+  },
+  "camera": {
+    "a_wide_scale": 1.07,
+    "b_tight_scale": 1.15,
+    "c_creep_range": [1.07, 1.13],
+    "targetRatio": { "A_WIDE": 0.61, "B_TIGHT": 0.29, "C_CREEP": 0.10 }
+  },
+  "colorGrade": {
+    "curves": "m='0/0.02 0.25/0.22 0.5/0.51 0.78/0.82 1/0.98':r='0/0.01 0.5/0.506 1/0.99':g='0/0.015 0.5/0.50 1/0.985':b='0/0.03 0.45/0.445 0.85/0.86 1/0.97'",
+    "eq": "contrast=1.04:saturation=1.04:brightness=0.01",
+    "unsharp": "5:5:0.35:5:5:0.0",
+    "vignette": "angle=PI/7"
+  },
+  "subtitle": {
+    "alignment": 2,
+    "marginV": 268,
+    "baselineY": 1652,
+    "font": "Microsoft YaHei",
+    "bold": -1,
+    "size": 54,
+    "maxCharsPerLine": 15,
+    "outline": 3.0,
+    "shadow": 2.8,
+    "fadeMs": [65, 55],
+    "colorsAssBGR": {
+      "ivory": "&H00FAF7F5&",
+      "amber": "&H0030B8FF&",
+      "coral": "&H006B6BFF&",
+      "emerald": "&H0099D334&"
+    }
+  },
+  "motion": {
+    "duration": 0.24,
+    "chestSlideY": 32,
+    "slateSlideY": 42,
+    "curve": "y(t) = Y0 + slideY * max(0, 1 - (t - T0)/0.24)^3",
+    "fadeIn": 0.20,
+    "fadeOut": 0.22,
+    "progressiveStepFade": 0.0
+  },
+  "covers": {
+    "9:16": [1080, 1920],
+    "3:4": [1242, 1656],
+    "16:9": [1920, 1080],
+    "4:3": [1600, 1200]
+  },
+  "audio": {
+    "bpm": 92,
+    "key": "D minor / F major",
+    "chords": ["Dm9", "Bbmaj9", "Gm9", "A7sus4", "Dm9", "Fmaj9", "Gm7/9", "C9sus4"],
+    "sampleRate": 48000,
+    "samplesPerFrame": 1600,
+    "meter": "4/4",
+    "musicBedLinear": 0.145,
+    "sidechain": { "threshold": 0.020, "ratio": 4.5, "attackMs": 35, "releaseMs": 380 },
+    "sfxRangeDb": [-14, -8],
+    "volumeLUFS": -14.0,
+    "truePeakMaxDBTP": -1.3,
+    "targetLRA": 3.6
+  },
+  "graphics": [
+    "02-无字图层/01_暗室微点背景_全屏.png",
+    "02-无字图层/02_情绪暗室背景_全屏.png",
+    "02-无字图层/03_半透磨砂章节底_全屏.png",
+    "02-无字图层/04_封面暗室渐隐遮罩_9x16.png",
+    "02-无字图层/05_顶栏进度底槽.png",
+    "02-无字图层/06_胸口玻璃卡片底_琥珀.png",
+    "02-无字图层/07_胸口玻璃卡片底_珊瑚红.png",
+    "02-无字图层/08_胸口玻璃卡片底_翡翠绿.png",
+    "02-无字图层/09_警示斜章红框底.png",
+    "02-无字图层/10_四步流程图空框底.png",
+    "02-无字图层/11_终端窗口空壳_全屏.png",
+    "02-无字图层/12_双栏对比空卡_全屏.png",
+    "02-无字图层/13_图标_搜索放大镜.png",
+    "02-无字图层/14_图标_百分比仪表盘.png",
+    "02-无字图层/15_图标_精准红靶心.png",
+    "02-无字图层/16_图标_勾叉与箭头.png"
+  ],
+  "sounds": [
+    "03-声音/21_木质弹出.wav",
+    "03-声音/22_极简UI滴答.wav",
+    "03-声音/23_机械键盘敲击.wav",
+    "03-声音/24_柔和掠过.wav",
+    "03-声音/25_次低频重落点.wav",
+    "03-声音/26_玻璃五度清音.wav",
+    "03-声音/27_趣味消音哔声.wav",
+    "03-声音/28_谐波反向渐强.wav",
+    "03-声音/29_配乐引子无鼓段_92BPM.wav",
+    "03-声音/30_配乐标准律动段_92BPM.wav",
+    "03-声音/31_配乐干货拨弦段_92BPM.wav",
+    "03-声音/32_配乐收尾和弦段_92BPM.wav"
+  ],
+  "cards": [
+    { "type": "hud", "use": "顶部常驻章节与进度条", "size": [1080, 280], "pos": [0, 0], "fields": ["章节编号", "章节名", "进度百分比", "步骤亮灯0-4"] },
+    { "type": "card", "use": "胸口单行观点花字卡", "size": [960, 180], "pos": [60, 1380], "fields": ["英文副标", "核心单行主句", "主色(amber/coral/emerald)", "右侧短标签"] },
+    { "type": "pipe", "use": "胸口4步渐进流程卡", "size": [980, 210], "pos": [50, 1365], "fields": ["当前亮灯步数1-5", "步骤1", "步骤2", "步骤3", "步骤4"] },
+    { "type": "censor", "use": "趣味倾斜消音警示章", "size": [880, 160], "pos": [100, 1390], "fields": ["警示短语"] },
+    { "type": "timebar", "use": "胸口双条效率对比", "size": [940, 225], "pos": [70, 1350], "fields": ["右上倍率标", "方案A名", "方案A值", "方案B名", "方案B值"] },
+    { "type": "terminal", "use": "全屏终端操作/删库演绎", "size": [1080, 1920], "pos": [0, 0], "fields": ["状态1-3", "命令行", "文件列表", "红色结论横幅"] },
+    { "type": "compare", "use": "全屏双栏硬核对比", "size": [1080, 1920], "pos": [0, 0], "fields": ["左栏标题与2组数据", "右栏标题与2组数据", "底部倾斜红章"] },
+    { "type": "loop", "use": "全屏宋体金句与闭环反思", "size": [1080, 1920], "pos": [0, 0], "fields": ["核心金句", "循环3步", "主线进度%", "未完成项2条"] },
+    { "type": "slate", "use": "全屏半透章节标题板", "size": [1080, 1920], "pos": [0, 0], "fields": ["编号01-03", "主标题", "副标题", "图标(search/gauge/target)"] },
+    { "type": "summary", "use": "结尾三点收藏清单卡", "size": [1080, 1920], "pos": [0, 0], "fields": ["顶部标", "3条(标题|说明)", "宋体金句", "底部收藏提示"] }
+  ]
+}

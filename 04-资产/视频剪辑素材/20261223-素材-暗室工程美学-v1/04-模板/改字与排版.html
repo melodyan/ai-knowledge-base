@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>暗室工程美学 · 离线改字排版与四比例封面工作台</title>
+<style>
+  :root { --bg:#0B0F17; --panel:#121826; --border:rgba(255,255,255,0.12); --text:#F1F5F9; --muted:#94A3B8; --amber:#FFB830; --coral:#FF5C5C; --emerald:#34D399; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#070A10; color:var(--text); font-family:'Noto Sans SC','Microsoft YaHei',sans-serif; display:flex; height:100vh; overflow:hidden; }
+  .sidebar { width:390px; background:var(--panel); border-right:1px solid var(--border); padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; }
+  .brand { font-size:18px; font-weight:900; color:var(--amber); letter-spacing:0.04em; }
+  .sub-brand { font-size:12px; color:var(--muted); margin-top:2px; }
+  .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .tab { padding:8px 6px; border-radius:8px; background:rgba(255,255,255,0.04); border:1px solid var(--border); color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; text-align:center; }
+  .tab.active { background:rgba(255,184,48,0.18); border-color:var(--amber); color:#FFE082; }
+  .grp { display:flex; flex-direction:column; gap:6px; }
+  label { font-size:12px; font-weight:700; color:var(--muted); }
+  input[type=text], select, textarea { width:100%; padding:9px 11px; border-radius:8px; background:#0A0F18; border:1px solid var(--border); color:#F8FAFC; font-size:13px; font-family:inherit; }
+  input[type=range] { width:100%; accent-color:var(--amber); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .btn { padding:11px 14px; border-radius:10px; border:none; font-size:14px; font-weight:800; cursor:pointer; background:linear-gradient(135deg,#FFB830,#F59E0B); color:#090D14; }
+  .btn:hover { filter:brightness(1.06); }
+  .btn-sec { background:rgba(52,211,153,0.16); color:var(--emerald); border:1px solid rgba(52,211,153,0.45); }
+  .stage { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; background:radial-gradient(circle at 50% 45%,#121A2B,#05070C); position:relative; }
+  .checker { background-image:conic-gradient(#1b2230 90deg,#121722 90deg 180deg,#1b2230 180deg 270deg,#121722 270deg); background-size:20px 20px; border-radius:12px; box-shadow:0 24px 64px rgba(0,0,0,0.7); border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; max-width:94%; max-height:86vh; overflow:hidden; }
+  canvas { display:block; max-width:100%; max-height:84vh; width:auto; height:auto; }
+  .info { position:absolute; bottom:14px; font-size:12px; color:var(--muted); font-family:Consolas,monospace; }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <div class="brand">暗室工程美学 · 离线排版台</div>
+      <div class="sub-brand">Obsidian Tech Editorial v1 · 零联网直接导出透明 PNG / 四比例封面</div>
+    </div>
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-mode="cover">四比例封面</div>
+      <div class="tab" data-mode="hud">顶部 HUD</div>
+      <div class="tab" data-mode="card">胸口花字卡</div>
+      <div class="tab" data-mode="pipe">四步流程图</div>
+      <div class="tab" data-mode="censor">警示斜章</div>
+      <div class="tab" data-mode="slate">章节标题板</div>
+    </div>
+    <div id="controls" style="display:flex;flex-direction:column;gap:12px;"></div>
+    <button class="btn" id="btnExport">导出当前高清 PNG</button>
+    <button class="btn btn-sec" id="btnExportJpg" style="display:none;">导出 JPG（封面直传平台）</button>
+  </div>
+  <div class="stage">
+    <div class="checker"><canvas id="cv"></canvas></div>
+    <div class="info" id="dimInfo">1080 × 1920</div>
+  </div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const controls = document.getElementById('controls');
+const dimInfo = document.getElementById('dimInfo');
+const btnExportJpg = document.getElementById('btnExportJpg');
+
+let mode = 'cover';
+let uploadedImg = null;
+
+const state = {
+  cover: { ratio:'9:16', cmd:'$ rm -rf ./old_tools', badgeTop:'10 MIN', kicker:'深度复盘 · 实战总结', line1:'主标题第一行', line2:'琥珀金主标题', sub:'一句核心干货卖点 · 附三条建议', badgeBot:'03 RULES', zoom:104, offX:0, offY:-8 },
+  hud: { code:'RULE 01 / 03', title:'写代码前先找成品', dot:'#34D399', pct:75, activeRule:1 },
+  card: { kicker:'KEY INSIGHT · 核心观点', main:'核心功能跑通 → 立刻先干活', accent:'#FFB830', badge:'80 / 100' },
+  pipe: { stage:4, n1:'采集', n2:'转写', n3:'改写', n4:'自动剪辑', statusOk:'✓ 全部跑通' },
+  censor: { text:'哔—— 不可维护代码警报' },
+  slate: { num:'01', tag:'核心铁律 · RULE 01 / 03', title:'写代码前，先找成品', sub:'先调研成熟开源工具，真找不到再动手', accent:'#34D399' }
+};
+
+function rrect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+
+function drawGlass(x, y, w, h, r, bg='rgba(11,15,23,0.90)', bd='rgba(255,255,255,0.16)') {
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.58)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 18;
+  rrect(x, y, w, h, r); ctx.fillStyle = bg; ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.lineWidth = 1.8; ctx.strokeStyle = bd; ctx.stroke();
+  ctx.restore();
+}
+
+function drawDotGrid(x, y, w, h, step=28, alpha=0.09) {
+  ctx.save();
+  ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+  for (let gx = x; gx < x + w; gx += step) {
+    for (let gy = y; gy < y + h; gy += step) {
+      ctx.beginPath(); ctx.arc(gx, gy, 1.5, 0, Math.PI*2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function render() {
+  const s = state[mode];
+  btnExportJpg.style.display = mode === 'cover' ? 'block' : 'none';
+
+  if (mode === 'hud') {
+    cv.width = 1080; cv.height = 280;
+    ctx.clearRect(0, 0, 1080, 280);
+    rrect(60, 112, 960, 4, 2); ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fill();
+    const fw = Math.max(8, 960 * (s.pct / 100));
+    const g = ctx.createLinearGradient(60, 0, 60 + fw, 0); g.addColorStop(0, '#FFB830'); g.addColorStop(1, '#FDE047');
+    rrect(60, 112, fw, 4, 2); ctx.fillStyle = g; ctx.fill();
+
+    ctx.font = '700 23px Consolas,"Noto Sans SC",sans-serif';
+    const wCode = ctx.measureText(s.code).width;
+    ctx.font = '700 25px "Noto Sans SC","Microsoft YaHei",sans-serif';
+    const wTitle = ctx.measureText(s.title).width;
+    const pw = 22 + 11 + 12 + wCode + 28 + wTitle + 26;
+    drawGlass(60, 134, pw, 58, 14, 'rgba(11,15,23,0.84)');
+    ctx.beginPath(); ctx.arc(60 + 28, 163, 6, 0, Math.PI*2); ctx.fillStyle = s.dot; ctx.fill();
+    ctx.fillStyle = '#FFB830'; ctx.font = '700 23px Consolas,"Noto Sans SC",sans-serif'; ctx.textBaseline = 'middle';
+    ctx.fillText(s.code, 60 + 46, 163);
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillText('·', 60 + 46 + wCode + 8, 163);
+    ctx.fillStyle = '#F5F7FA'; ctx.font = '700 25px "Noto Sans SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(s.title, 60 + 46 + wCode + 26, 163);
+
+    if (Number(s.activeRule) > 0) {
+      drawGlass(1020 - 168, 136, 168, 52, 12, 'rgba(11,15,23,0.84)');
+      [1,2,3].forEach((n, i) => {
+        const bx = 1020 - 156 + i * 50;
+        const on = Number(s.activeRule) === n, dn = Number(s.activeRule) > n;
+        if (on || dn) { rrect(bx, 145, 42, 34, 8); ctx.fillStyle = on ? '#34D399' : 'rgba(52,211,153,0.22)'; ctx.fill(); }
+        ctx.font = '700 20px Consolas,monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = on ? '#062016' : (dn ? '#6EE7B7' : 'rgba(255,255,255,0.38)');
+        ctx.fillText('0' + n, bx + 21, 163);
+      });
+      ctx.textAlign = 'left';
+    }
+  } else if (mode === 'card') {
+    cv.width = 960; cv.height = 180;
+    ctx.clearRect(0, 0, 960, 180);
+    ctx.font = '900 40px "Noto Sans SC","Microsoft YaHei",sans-serif';
+    const mw = ctx.measureText(s.main).width;
+    ctx.font = '700 20px Consolas,"Noto Sans SC",sans-serif';
+    const kw = ctx.measureText(s.kicker).width;
+    const bw = s.badge ? ctx.measureText(s.badge).width + 38 : 0;
+    const cw = Math.min(928, Math.max(460, 26 + 7 + 22 + Math.max(mw, kw) + (bw ? bw + 24 : 0) + 30));
+    const cx = (960 - cw) / 2;
+    drawGlass(cx, 24, cw, 132, 20);
+    rrect(cx + 22, 54, 7, 72, 4); ctx.fillStyle = s.accent; ctx.fill();
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = s.accent; ctx.font = '700 20px Consolas,"Noto Sans SC",sans-serif';
+    ctx.fillText(s.kicker, cx + 48, 48);
+    ctx.fillStyle = '#F5F7FA'; ctx.font = '900 40px "Noto Sans SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(s.main, cx + 48, 82);
+    if (s.badge) {
+      const bx = cx + cw - bw - 22;
+      rrect(bx, 68, bw, 44, 10); ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = s.accent; ctx.stroke();
+      ctx.fillStyle = s.accent; ctx.font = '700 21px Consolas,"Noto Sans SC",sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(s.badge, bx + bw/2, 90); ctx.textAlign = 'left';
+    }
+  } else if (mode === 'pipe') {
+    cv.width = 980; cv.height = 210;
+    ctx.clearRect(0, 0, 980, 210);
+    drawGlass(25, 16, 930, 178, 20);
+    const st = Number(s.stage), done = st >= 5;
+    ctx.font = '700 19px Consolas,"Noto Sans SC",sans-serif'; ctx.textBaseline = 'top';
+    ctx.fillStyle = 'rgba(255,255,255,0.52)'; ctx.fillText('AI WORKFLOW PIPELINE', 48, 34);
+    ctx.textAlign = 'right'; ctx.fillStyle = done ? '#34D399' : '#FFB830';
+    ctx.fillText(done ? s.statusOk : 'RUNNING PIPELINE...', 932, 34); ctx.textAlign = 'left';
+    const names = [s.n1, s.n2, s.n3, s.n4];
+    names.forEach((nm, i) => {
+      const nx = 48 + i * 224, nw = 194, ny = 70, nh = 104;
+      const on = st >= i+1, cur = st === i+1;
+      ctx.save(); ctx.globalAlpha = on ? 1 : 0.28;
+      rrect(nx, ny, nw, nh, 12);
+      ctx.fillStyle = done ? 'rgba(52,211,153,0.15)' : (cur ? 'rgba(255,184,48,0.22)' : 'rgba(255,184,48,0.10)'); ctx.fill();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = done ? 'rgba(52,211,153,0.78)' : (on ? '#FFB830' : 'rgba(255,255,255,0.12)'); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = done ? '#34D399' : '#FFB830'; ctx.font = '700 18px Consolas,sans-serif';
+      ctx.fillText(done ? '✓' : '0'+(i+1), nx + nw/2, ny + 30);
+      ctx.fillStyle = '#F5F7FA'; ctx.font = '900 30px "Noto Sans SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(nm, nx + nw/2, ny + 68);
+      ctx.restore();
+      if (i < 3) {
+        ctx.fillStyle = st > i+1 ? '#FFB830' : 'rgba(255,255,255,0.22)';
+        ctx.font = '900 26px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('→', nx + nw + 15, ny + nh/2);
+      }
+    });
+    ctx.textAlign = 'left';
+  } else if (mode === 'censor') {
+    cv.width = 880; cv.height = 160;
+    ctx.clearRect(0, 0, 880, 160);
+    ctx.save(); ctx.translate(440, 80); ctx.rotate(-2.5 * Math.PI / 180);
+    ctx.font = '900 38px "Noto Sans SC","Microsoft YaHei",sans-serif';
+    const w = Math.min(800, ctx.measureText(s.text).width + 130);
+    ctx.shadowColor = 'rgba(255,92,92,0.40)'; ctx.shadowBlur = 32;
+    rrect(-w/2, -46, w, 92, 16); ctx.fillStyle = 'rgba(28,10,14,0.94)'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#FF5C5C'; ctx.stroke();
+    ctx.shadowBlur = 0; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#FF7B7B'; ctx.fillText('⚠  ' + s.text, 0, 2);
+    ctx.restore();
+  } else if (mode === 'slate') {
+    cv.width = 1080; cv.height = 1920;
+    ctx.clearRect(0, 0, 1080, 1920);
+    ctx.fillStyle = 'rgba(8,12,20,0.88)'; ctx.fillRect(0, 0, 1080, 1920);
+    drawGlass(90, 620, 900, 540, 32, 'rgba(12,17,27,0.96)');
+    ctx.save(); ctx.globalAlpha = 0.08; ctx.fillStyle = s.accent;
+    ctx.font = '900 240px Consolas,monospace'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.fillText(s.num, 960, 600); ctx.restore();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    rrect(320, 700, 440, 50, 25); ctx.strokeStyle = s.accent; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = s.accent; ctx.font = '700 24px Consolas,"Noto Sans SC",sans-serif'; ctx.fillText(s.tag, 540, 725);
+    ctx.fillStyle = '#F8FAFC'; ctx.font = '900 68px "Noto Sans SC","Microsoft YaHei",sans-serif'; ctx.fillText(s.title, 540, 905);
+    ctx.fillStyle = 'rgba(241,245,249,0.76)'; ctx.font = '600 32px "Noto Sans SC","Microsoft YaHei",sans-serif'; ctx.fillText(s.sub, 540, 1010);
+    ctx.textAlign = 'left';
+  } else if (mode === 'cover') {
+    const dims = { '9:16':[1080,1920], '3:4':[1242,1656], '16:9':[1920,1080], '4:3':[1600,1200] };
+    const [W, H] = dims[s.ratio];
+    cv.width = W; cv.height = H;
+    ctx.fillStyle = '#090D14'; ctx.fillRect(0, 0, W, H);
+    const wide = W > H;
+    const sc = Math.min(W, H) / 1080;
+
+    if (uploadedImg) {
+      const zm = s.zoom / 100;
+      const ar = uploadedImg.width / uploadedImg.height;
+      if (wide) {
+        const dw = W * 0.58 * zm, dh = dw / ar;
+        const dx = W * 0.46 + s.offX * 4, dy = (H - dh) / 2 + s.offY * 4;
+        ctx.drawImage(uploadedImg, dx, dy, dw, dh);
+        const mask = ctx.createLinearGradient(W * 0.36, 0, W * 0.62, 0);
+        mask.addColorStop(0, '#090D14'); mask.addColorStop(1, 'rgba(9,13,20,0)');
+        ctx.fillStyle = mask; ctx.fillRect(0, 0, W, H);
+      } else {
+        const dw = W * zm, dh = dw / ar;
+        const dx = (W - dw) / 2 + s.offX * 4, dy = s.offY * 10;
+        ctx.drawImage(uploadedImg, dx, dy, dw, dh);
+        const scrim = ctx.createLinearGradient(0, 0, 0, H);
+        scrim.addColorStop(0, 'rgba(9,13,20,0.62)'); scrim.addColorStop(0.16, 'rgba(9,13,20,0)');
+        scrim.addColorStop(0.52, 'rgba(9,13,20,0)'); scrim.addColorStop(0.70, 'rgba(9,13,20,0.95)'); scrim.addColorStop(0.84, '#090D14');
+        ctx.fillStyle = scrim; ctx.fillRect(0, 0, W, H);
+      }
+    } else {
+      const g = ctx.createRadialGradient(W*0.65, H*0.35, 40, W*0.5, H*0.5, W*0.8);
+      g.addColorStop(0, '#1B2840'); g.addColorStop(1, '#090D14');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.font = '700 28px "Noto Sans SC",sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('在左侧上传新视频人像截图即可自动套版', wide ? W*0.74 : W*0.5, H*0.35);
+      ctx.textAlign = 'left';
+    }
+    drawDotGrid(0, wide ? 0 : H*0.62, wide ? W*0.56 : W, wide ? H : H*0.38, 28, 0.08);
+    rrect(24, 24, W-48, H-48, 22); ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.stroke();
+
+    const padX = Math.round(70 * sc);
+    const topY = wide ? Math.round(64 * sc) : (s.ratio === '3:4' ? 58 : 130);
+    // Top Terminal Pill
+    ctx.font = `700 ${Math.round(28*sc)}px Consolas,"Noto Sans SC",sans-serif`;
+    const cw = ctx.measureText(s.cmd).width + 64;
+    drawGlass(padX, topY, cw, Math.round(54*sc), 14, 'rgba(11,15,23,0.88)', 'rgba(255,255,255,0.22)');
+    ctx.beginPath(); ctx.arc(padX + 24, topY + Math.round(27*sc), 6, 0, Math.PI*2); ctx.fillStyle = '#FF5C5C'; ctx.fill();
+    ctx.fillStyle = '#FFB830'; ctx.textBaseline = 'middle'; ctx.fillText(s.cmd, padX + 42, topY + Math.round(27*sc));
+
+    if (!wide && s.badgeTop) {
+      const bw = ctx.measureText(s.badgeTop).width + 38;
+      drawGlass(W - padX - bw, topY, bw, Math.round(54*sc), 12, 'rgba(18,12,18,0.88)', 'rgba(255,92,92,0.78)');
+      ctx.fillStyle = '#FF7B7B'; ctx.textAlign = 'center'; ctx.fillText(s.badgeTop, W - padX - bw/2, topY + Math.round(27*sc)); ctx.textAlign = 'left';
+    }
+
+    // Headline block
+    const blockY = wide ? Math.round(H * 0.30) : (s.ratio === '3:4' ? H - 560 : H - 700);
+    const blockW = wide ? Math.round(W * 0.50) : (W - padX * 2);
+    ctx.font = `800 ${Math.round(31*sc)}px "Noto Sans SC",sans-serif`;
+    const kw = ctx.measureText(s.kicker).width + 44;
+    rrect(padX, blockY, kw, Math.round(52*sc), 8); ctx.fillStyle = 'rgba(255,184,48,0.18)'; ctx.fill();
+    ctx.fillStyle = '#FFB830'; ctx.fillRect(padX, blockY, 6, Math.round(52*sc));
+    ctx.fillStyle = '#FDE68A'; ctx.fillText(s.kicker, padX + 22, blockY + Math.round(26*sc));
+
+    const f1 = Math.round((wide ? 108 : 114) * sc);
+    const f2 = Math.round((wide ? 114 : 120) * sc);
+    ctx.textBaseline = 'top';
+    ctx.font = `900 ${f1}px "Noto Sans SC","Microsoft YaHei",sans-serif`;
+    ctx.fillStyle = '#F8FAFC'; ctx.fillText(s.line1, padX, blockY + Math.round(72*sc));
+    ctx.font = `900 ${f2}px "Noto Sans SC","Microsoft YaHei",sans-serif`;
+    const lg = ctx.createLinearGradient(0, blockY + Math.round(195*sc), 0, blockY + Math.round(325*sc));
+    lg.addColorStop(0, '#FFE48F'); lg.addColorStop(0.6, '#FFB830'); lg.addColorStop(1, '#F59E0B');
+    ctx.fillStyle = lg; ctx.fillText(s.line2, padX, blockY + Math.round(196*sc));
+
+    // Bottom Strip
+    const sy = wide ? H - Math.round(148*sc) : blockY + Math.round(355*sc);
+    drawGlass(padX, sy, blockW, Math.round(82*sc), 16, 'rgba(15,23,36,0.92)');
+    ctx.textBaseline = 'middle'; ctx.font = `700 ${Math.round(32*sc)}px "Noto Sans SC",sans-serif`;
+    ctx.fillStyle = '#34D399'; ctx.fillText('▸', padX + 24, sy + Math.round(41*sc));
+    ctx.fillStyle = '#F1F5F9'; ctx.fillText(s.sub, padX + 54, sy + Math.round(41*sc));
+    if (s.badgeBot) {
+      ctx.font = `700 ${Math.round(24*sc)}px Consolas,monospace`;
+      const bbw = ctx.measureText(s.badgeBot).width + 28;
+      rrect(padX + blockW - bbw - 20, sy + Math.round(18*sc), bbw, Math.round(46*sc), 10);
+      ctx.fillStyle = 'rgba(52,211,153,0.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(52,211,153,0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#34D399'; ctx.textAlign = 'center'; ctx.fillText(s.badgeBot, padX + blockW - bbw/2 - 20, sy + Math.round(41*sc)); ctx.textAlign = 'left';
+    }
+  }
+  dimInfo.textContent = `${cv.width} × ${cv.height} px`;
+}
+
+function buildControls() {
+  const s = state[mode];
+  controls.innerHTML = '';
+  const addInput = (key, lbl) => {
+    const d = document.createElement('div'); d.className = 'grp';
+    d.innerHTML = `<label>${lbl}</label><input type="text" value="${s[key]}" />`;
+    d.querySelector('input').oninput = e => { s[key] = e.target.value; render(); };
+    controls.appendChild(d);
+  };
+  const addSelect = (key, lbl, opts) => {
+    const d = document.createElement('div'); d.className = 'grp';
+    d.innerHTML = `<label>${lbl}</label><select>${opts.map(([v,t])=>`<option value="${v}" ${String(s[key])===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;
+    d.querySelector('select').onchange = e => { s[key] = e.target.value; render(); };
+    controls.appendChild(d);
+  };
+  const addRange = (key, lbl, min, max) => {
+    const d = document.createElement('div'); d.className = 'grp';
+    d.innerHTML = `<label>${lbl} (${s[key]})</label><input type="range" min="${min}" max="${max}" value="${s[key]}" />`;
+    d.querySelector('input').oninput = e => { s[key] = Number(e.target.value); d.querySelector('label').textContent = `${lbl} (${s[key]})`; render(); };
+    controls.appendChild(d);
+  };
+
+  if (mode === 'cover') {
+    const f = document.createElement('div'); f.className = 'grp';
+    f.innerHTML = `<label>上传新视频人像帧（JPG/PNG）</label><input type="file" accept="image/*" />`;
+    f.querySelector('input').onchange = e => {
+      const file = e.target.files[0]; if (!file) return;
+      const img = new Image(); img.onload = () => { uploadedImg = img; render(); };
+      img.src = URL.createObjectURL(file);
+    };
+    controls.appendChild(f);
+    addSelect('ratio', '画幅比例', [['9:16','9:16 抖音/视频号 (1080×1920)'],['3:4','3:4 小红书/信息流 (1242×1656)'],['16:9','16:9 B站/YouTube (1920×1080)'],['4:3','4:3 横版信息流 (1600×1200)']]);
+    addRange('zoom', '人像缩放 %', 70, 150);
+    addRange('offX', '人像水平微调', -60, 60);
+    addRange('offY', '人像垂直微调', -45, 45);
+    addInput('cmd', '左上终端锚点文案');
+    addInput('badgeTop', '右上角时间/状态标');
+    addInput('kicker', '标题上方副标');
+    addInput('line1', '主标题第 1 行（白）');
+    addInput('line2', '主标题第 2 行（琥珀金）');
+    addInput('sub', '底部钩子条文案');
+    addInput('badgeBot', '右下翡翠绿标签');
+  } else if (mode === 'hud') {
+    addInput('code', '章节编号'); addInput('title', '章节标题');
+    addSelect('dot', '状态灯色', [['#FFB830','琥珀金'],['#FF5C5C','珊瑚红'],['#34D399','翡翠绿']]);
+    addRange('pct', '顶部进度条 %', 5, 100);
+    addSelect('activeRule', '右上角规则指示灯', [[0,'隐藏'],[1,'亮 01'],[2,'亮 02'],[3,'亮 03'],[4,'全部完成']]);
+  } else if (mode === 'card') {
+    addInput('kicker', '英文/状态副标'); addInput('main', '单行核心主句（≤14字）');
+    addSelect('accent', '强调色', [['#FFB830','琥珀金'],['#FF5C5C','珊瑚红警示'],['#34D399','翡翠绿方法']]);
+    addInput('badge', '右侧胶囊标（可留空）');
+  } else if (mode === 'pipe') {
+    addSelect('stage', '当前点亮进度', [[1,'步骤 1'],[2,'步骤 2'],[3,'步骤 3'],[4,'步骤 4'],[5,'全部完成 ✓']]);
+    addInput('n1', '步骤 01'); addInput('n2', '步骤 02'); addInput('n3', '步骤 03'); addInput('n4', '步骤 04');
+    addInput('statusOk', '完成状态文案');
+  } else if (mode === 'censor') {
+    addInput('text', '警示斜章文案');
+  } else if (mode === 'slate') {
+    addInput('num', '水印编号'); addInput('tag', '顶部胶囊标签');
+    addInput('title', '章节主标题'); addInput('sub', '一行说明副标题');
+    addSelect('accent', '主色', [['#34D399','翡翠绿'],['#FFB830','琥珀金'],['#FF5C5C','珊瑚红']]);
+  }
+  render();
+}
+
+document.querySelectorAll('.tab').forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    mode = el.dataset.mode;
+    buildControls();
+  };
+});
+
+document.getElementById('btnExport').onclick = () => {
+  const a = document.createElement('a');
+  a.download = `暗室工程_${mode}_${cv.width}x${cv.height}.png`;
+  a.href = cv.toDataURL('image/png');
+  a.click();
+};
+btnExportJpg.onclick = () => {
+  const a = document.createElement('a');
+  a.download = `暗室封面_${state.cover.ratio.replace(':','x')}.jpg`;
+  a.href = cv.toDataURL('image/jpeg', 0.94);
+  a.click();
+};
+
+buildControls();
+</script>
+</body>
+</html>
