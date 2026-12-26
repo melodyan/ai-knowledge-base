@@ -11,10 +11,17 @@
             "id": "8377af2a0bc4b91f",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
+              "type": "markdown",
+              "state": {
+                "file": "04-资产/口播文案/20261226-脚本-回应重复造轮子不硬上重工具-v1.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "20261226-脚本-回应重复造轮子不硬上重工具-v1"
             }
           }
         ]
